@@ -209,7 +209,8 @@ function coreSpeed(c=S.earnedCores){return 1+.21*c**.75/(1+c/5000)**.4}
 function coreStart(c=S.earnedCores){return Math.round(60*c**1.15)}
 function moveSpeed(l=S.levels.move){return 3*1.20**Math.min(l,35)*1.055**Math.max(0,l-35)*coreSpeed()}
 function swapSpeed(l=S.levels.swap){return 4*1.20**Math.min(l,35)*1.055**Math.max(0,l-35)*coreSpeed()}
-function lineSize(stage=S.stage){let x=stage-1;return Math.min(MAX_LINE,24+3*x+Math.floor(.24*x*x))}
+// V68: shorten the opening stages and smoothly restore the original size at Stage 20.
+function lineSize(stage=S.stage){let x=stage-1;const original=Math.min(MAX_LINE,24+3*x+Math.floor(.24*x*x));return Math.max(2,Math.round(original*(1-.4*Math.max(0,Math.min(1,(20-stage)/10)))))}
 function sizeReward(n){return Math.pow(n/24,.75)}
 function fmt(n){if(!Number.isFinite(n))return '∞';if(n<1000)return Math.floor(n).toLocaleString('en-US');const suffix=['','K','M','B','T','Qa','Qi','Sx','Sp','Oc','No'];const e=Math.floor(Math.log10(n)/3);return e<suffix.length?(n/1000**e).toFixed(n/1000**e>=100?1:2)+suffix[e]:n.toExponential(2)}
 function fmtRate(n){return n<100?n.toFixed(1):fmt(n)}
