@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>SORT//OVERDRIVE</title>
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%222%22%20fill%3D%22%23101a2d%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2211%22%20width%3D%222%22%20height%3D%223%22%20fill%3D%22%2342d9f0%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%229%22%20width%3D%222%22%20height%3D%225%22%20fill%3D%22%23429bf0%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%227%22%20width%3D%222%22%20height%3D%227%22%20fill%3D%22%23425ef0%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%224%22%20width%3D%222%22%20height%3D%2210%22%20fill%3D%22%236442f0%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%222%22%20width%3D%222%22%20height%3D%2212%22%20fill%3D%22%23a242f0%22%2F%3E%3C%2Fsvg%3E">
+<style>
+:root{color-scheme:dark;--bg:#080b14;--panel:#101726;--line:#26354b;--text:#e9f2ff;--muted:#8191aa;--cyan:#42e8ee;--lime:#c4ff65;--pink:#ff71c8;--gold:#ffc66c}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 35% 0%,#172640 0%,#080b14 45%);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;min-height:100vh}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}button:disabled{cursor:not-allowed}.wrap{max-width:1450px;margin:auto;padding:19px 24px 28px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.logo{height:44px;width:44px;display:block;flex-shrink:0;object-fit:contain;border-radius:6px;image-rendering:pixelated}.brand h1{font-size:clamp(17px,2.3vw,27px);font-weight:950;letter-spacing:.08em;margin:0;font-style:italic;line-height:1.05}.brand h1 span{color:var(--cyan)}.brand small{color:var(--muted);letter-spacing:.15em;font-size:10px}.topactions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.smallbtn{background:#111b2b;border:1px solid var(--line);border-radius:8px;padding:7px 10px;color:#a8b8cf;font-size:12px}.smallbtn:hover{border-color:#53819c;color:white}.dashboard{display:grid;grid-template-columns:1.55fr 1fr 1fr 1fr;gap:10px;margin-bottom:14px}.metric{background:linear-gradient(135deg,#151f31,#101522);border:1px solid var(--line);border-radius:12px;padding:12px 15px;min-width:0;position:relative;overflow:hidden}.metric.primary{border-color:#356467;background:linear-gradient(120deg,#153138,#111b2d)}.label{font-size:10px;color:var(--muted);letter-spacing:.13em;font-weight:800}.metric strong{display:block;font-size:clamp(23px,3vw,39px);font-weight:900;line-height:1.1;margin:4px 0;white-space:nowrap;letter-spacing:-.04em}.metric.primary strong{color:var(--lime)}.metric small{font-size:11px;color:#a1b1c9}.layout{display:grid;grid-template-columns:minmax(0,1fr) 345px;gap:14px;align-items:start}.main{min-width:0;display:grid;gap:12px}.panel{border:1px solid var(--line);border-radius:14px;background:linear-gradient(150deg,#121c2c,#0d1421);overflow:hidden}.arena{position:relative;isolation:isolate}.arenahead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px 8px}.eyebrow{font-size:10px;color:var(--cyan);letter-spacing:.18em;font-weight:900}.arenahead h2{font-size:19px;margin:3px 0 0;font-weight:850}.status{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.06em;display:flex;gap:7px;align-items:center;white-space:nowrap}.dot{width:7px;height:7px;background:var(--cyan);border-radius:100%;box-shadow:0 0 12px var(--cyan);animation:blink 2s infinite}@keyframes blink{50%{opacity:.35}}.canwrap{position:relative;height:clamp(250px,43vh,460px);margin:0 12px;background:radial-gradient(ellipse at 50% 100%,#173149 0%,#0b1321 60%);border:1px solid #223b50;border-radius:10px;overflow:hidden}.canwrap.over{border-color:#a2ff72;box-shadow:inset 0 0 36px #a2ff7226,0 0 22px #a2ff7226}canvas{width:100%;height:100%;display:block}.overlay{position:absolute;top:12px;left:12px;pointer-events:none}.combo{font-size:clamp(22px,4vw,40px);font-weight:950;font-style:italic;line-height:1;color:var(--gold);text-shadow:0 0 18px #ffbe5b50;transform-origin:left}.combo small{font-size:12px;letter-spacing:.1em;display:block;color:#ffdda3;margin-top:4px;font-style:normal}.combo.pop{animation:pop .23s ease-out}@keyframes pop{0%{transform:scale(1.17)}100%{transform:scale(1)}}.badgearea{position:absolute;top:12px;right:12px;text-align:right;pointer-events:none;color:#9db5cf;font-size:11px;line-height:1.6}.stageflash{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;background:#0d182a40;transition:opacity .2s}.stageflash.on{opacity:1}.stageflash div{text-align:center;transform:scale(.8);transition:transform .25s}.stageflash.on div{transform:scale(1)}.stageflash b{display:block;font-size:clamp(30px,6vw,60px);letter-spacing:-.04em;color:var(--lime);font-style:italic;text-shadow:0 0 32px #baff6699}.stageflash span{color:#fff1b1;font-size:17px;font-weight:800}.progressbox{padding:14px 16px 15px}.progline{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}.progline b{font-size:15px}.progline strong{font-size:22px;color:var(--cyan)}.track{height:12px;border-radius:6px;background:#080e19;overflow:hidden;border:1px solid #263950}.fill{height:100%;width:0%;background:linear-gradient(90deg,#2289c9,#42e8ee,#c4ff65);box-shadow:0 0 15px #42e8ee99;transition:width .12s linear;border-radius:5px}.subline{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:11px;color:var(--muted)}.boostpanel{display:flex;gap:14px;align-items:center;padding:14px 16px}.boostinfo{flex:1;min-width:0}.boostinfo b{font-size:15px;letter-spacing:.08em}.boostinfo p{margin:5px 0 9px;color:var(--muted);font-size:12px}.boostfill{background:linear-gradient(90deg,#8f55f4,#f773c7,#ffd377)}.boostbutton{border:1px solid #765c9e;background:#261b3a;color:#e1b6ff;border-radius:10px;min-width:147px;padding:13px 12px;font-weight:900;font-size:14px;text-align:center;letter-spacing:.04em}.boostbutton small{display:block;font-size:10px;letter-spacing:.04em;margin-top:4px}.boostbutton.ready{color:#171326;background:linear-gradient(120deg,#ff8ddc,#ffd76f);border-color:#ffe2aa;box-shadow:0 0 24px #ff79d45e;animation:ready 1.6s infinite}.boostbutton.active{color:#15231b;background:var(--lime);border-color:#f0ffbf}.boostbutton:disabled:not(.active){opacity:.55}@keyframes ready{50%{box-shadow:0 0 9px #ff79d440}}.sidebar{display:grid;gap:12px}.shophead{padding:14px 14px 11px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.shophead h2,.sectionhead{margin:0;font-size:15px;font-weight:850;letter-spacing:.04em}.shophead small{color:var(--muted);font-size:11px}.upgrades{padding:8px;display:grid;gap:7px}.upgrade{display:grid;grid-template-columns:40px 1fr auto;gap:9px;align-items:center;text-align:left;width:100%;padding:10px 8px;border:1px solid #293a50;background:#152135;border-radius:9px;position:relative;overflow:hidden;transition:background .12s,border .12s,transform .12s;min-height:66px}.upgrade:not(:disabled){border-color:#3d7278;background:linear-gradient(100deg,#19383d,#142234)}.upgrade:not(:disabled):hover{background:#22505a;border-color:var(--cyan);transform:translateY(-1px)}.upgrade:active:not(:disabled){transform:scale(.985)}.upgrade:disabled{opacity:.66}.uicon{height:38px;width:38px;display:grid;place-items:center;border-radius:8px;background:#23364c;font-size:20px}.utitle{font-weight:800;font-size:13px;display:flex;gap:6px;align-items:center}.level{color:#9aacbd;font-size:10px;font-weight:600;white-space:nowrap}.udesc{font-size:10px;color:#9aabc1;margin-top:4px;line-height:1.35}.price{font-size:14px;color:var(--lime);font-weight:900;white-space:nowrap;text-align:right}.price small{display:block;font-size:9px;letter-spacing:.08em;color:#8eb0a8}.prestige{padding:14px}.prestige .sectionhead{color:#e1b7ff}.prestige p{font-size:12px;color:var(--muted);line-height:1.6;margin:6px 0 10px}.prestige button{width:100%;padding:10px;border:1px solid #66528c;border-radius:8px;background:#2a2042;font-weight:800;color:#e5c6ff}.prestige button:disabled{opacity:.5}.log{padding:12px 15px}.loghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.loghead span{color:var(--muted);font-size:10px}.logentries{display:grid;gap:6px;min-height:62px}.entry{display:flex;gap:8px;font-size:12px;color:#a8bad1;align-items:baseline}.entry time{color:#586c88;font-size:10px;white-space:nowrap}.entry b{color:var(--cyan)}.entry .reward{color:var(--lime)}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:#1b3444;border:1px solid #58b4c2;padding:10px 18px;border-radius:10px;font-size:13px;pointer-events:none;transition:.2s;z-index:10;box-shadow:0 8px 35px #0009}.toast.show{opacity:1;transform:translate(-50%,0)}.foot{color:#63748e;font-size:11px;margin:13px 2px;line-height:1.6}.modal{display:none;position:fixed;inset:0;background:#02050bd9;z-index:20;place-items:center;padding:20px}.modal.on{display:grid}.modalinner{max-width:500px;background:#131e30;border:1px solid #39536c;border-radius:14px;padding:22px;line-height:1.7;font-size:14px}.modalinner h2{margin:0 0 10px}.modalinner button{background:#204453;border:1px solid #4e8998;border-radius:8px;padding:9px 15px}.modalinner p{color:#a9b8ce}.reduce *, .reduce *::before,.reduce *::after{animation:none!important;transition:none!important}@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{grid-template-columns:1fr 1fr;align-items:start}.shop{grid-row:span 2}.dashboard{grid-template-columns:repeat(2,1fr)}.canwrap{height:clamp(245px,39vh,380px)}}@media(max-width:520px){.wrap{padding:12px 10px}.top{align-items:flex-start;margin-bottom:12px}.logo{display:none}.brand small{font-size:9px}.topactions{gap:4px}.smallbtn{padding:5px 7px;font-size:10px}.sidebar{grid-template-columns:1fr}.shop{grid-row:auto}.metric{padding:10px}.boostbutton{min-width:116px}.boostpanel{gap:8px;padding:12px}.boostinfo p{font-size:11px}.arenahead{padding:11px 12px 8px}.canwrap{margin:0 8px}.progressbox{padding:12px}.dashboard{gap:7px}.metric strong{font-size:28px}}
+.lineconfig{padding:12px 14px;border-top:1px solid var(--line);font-size:12px}.lineconfig b{color:var(--cyan)}.lineselect{display:flex;align-items:center;gap:7px;margin:8px 0}.lineselect button{background:#1c3044;border:1px solid #3b596e;border-radius:6px;padding:4px 10px;font-size:12px}.lineselect button:disabled{opacity:.35}.lineselect span{min-width:48px;text-align:center;font-weight:800}.lineconfig input{width:100%;accent-color:var(--cyan)}.lineconfig small{display:block;color:var(--muted);line-height:1.5;margin-top:5px}.coregrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.coregrid div{background:#1c1b32;border:1px solid #3b3459;border-radius:7px;padding:8px}.coregrid small{display:block;color:#b3a4cc;font-size:10px}.coregrid b{display:block;color:#e6c5ff;font-size:15px;margin-top:3px}.prestige #coreNext{color:#cbb6ee}.upgrade .udesc{display:block}.upgrade .price{font-size:13px}.coreshop .shophead{background:linear-gradient(100deg,#2a2043,#151d30);color:#e3c5ff}.coreshop .upgrade:not(:disabled){border-color:#7758a9;background:linear-gradient(100deg,#34264e,#1a2339)}.coreshop .upgrade:not(:disabled):hover{border-color:#d2a4ff;background:#45305f}.coreshop .price{color:#dcb6ff}.coreshop .price small{color:#bba3da}.coreintro{padding:10px 13px 2px;color:#b7a7ce;font-size:11px;line-height:1.5}.lineconfig small{font-size:12px}.raillegend{color:#8499b3;font-size:10px;margin-top:5px}.sidebar .shop{grid-row:auto}[hidden]{display:none!important}#corePane{max-height:min(68vh,650px);overflow-y:auto;scrollbar-color:#624d83 #131c2c;scrollbar-width:thin}.shoptabs{display:flex;gap:6px;padding:8px;border-bottom:1px solid var(--line)}.shopTab{flex:1;padding:8px 4px;border:1px solid #293a50;border-radius:7px;background:#101b2b;color:#9eb0c7;font-size:11px;font-weight:850}.shopTab[aria-selected=true]{color:var(--cyan);border-color:#3d7278;background:#19383d}.shopTab.coretab[aria-selected=true]{color:#e3c5ff;border-color:#7758a9;background:#34264e}.shopgroup{padding:9px 12px 2px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.10em}.upgradeitem{min-width:0}.modebar{display:flex;gap:5px;margin:4px 0 1px;justify-content:flex-end}.modebtn{border:1px solid #36465d;border-radius:5px;background:#111b2b;color:#92a5bd;padding:4px 7px;font-size:10px;font-weight:800}.modebtn[aria-pressed=true]{background:#253b39;color:#c4ff65;border-color:#52846e}.automationgroup{margin:5px 8px 8px;padding:8px;border:1px solid #39304e;border-radius:9px;background:#181b2d}.automationgroup h3{font-size:12px;margin:0 0 6px;color:#e3c5ff}.automationgroup .upgrade{min-height:52px;margin-top:5px;grid-template-columns:30px 1fr auto;padding:7px}.automationgroup .uicon{width:29px;height:29px;font-size:15px}.automationgroup .utitle{font-size:12px}.automationgroup .udesc{font-size:10px}.odheading{color:#e5b8ff}.boostbutton.hold{background:#332a45;color:#dfc9ff;border-color:#8772a5}.shophead small{white-space:nowrap}.quickclear{position:absolute;left:50%;top:12px;transform:translateX(-50%);pointer-events:none;white-space:nowrap;border:1px solid #8bba6277;border-radius:8px;background:#152a25ed;padding:6px 11px;color:var(--lime);font-size:12px;font-weight:850;box-shadow:0 0 13px #a2ff7220;opacity:0;transition:opacity .12s}.quickclear.on{opacity:1}.quickclear span{color:#c5d8cc;font-size:10px;margin-left:6px}.combo small#comboTarget{font-size:10px;color:#a8b9cc;margin-top:3px;letter-spacing:.03em}@media(max-width:520px){.quickclear{top:58px;font-size:10px;padding:4px 7px}.quickclear span{font-size:9px}}
+#ascPane{max-height:min(68vh,650px);overflow-y:auto;scrollbar-width:thin}.shopTab.asctab[aria-selected=true]{color:#ffe0a1;border-color:#9b773c;background:#49351d}.ascshop .upgrade:not(:disabled){border-color:#987139;background:linear-gradient(100deg,#49351d,#202334)}.ascshop .price,.ascPanel h2,.ascPanel .coregrid b{color:#ffd58a}.ascPanel #ascend{background:linear-gradient(110deg,#674721,#382c31);border-color:#b98b4e;color:#ffe0a1}.ascPanel .coregrid div{background:#2b241e;border-color:#665039}.ascPanel .coregrid small{color:#c8b393}.ascPanel #ascNext{color:#e6c99c}
+.volumecontrol{display:flex;gap:6px;align-items:center;font-size:11px;color:#a8b8cf;white-space:nowrap}.volumecontrol input{width:85px;accent-color:var(--cyan);cursor:pointer;margin:0}.volumecontrol output{min-width:32px;text-align:right;font-variant-numeric:tabular-nums}@media(max-width:520px){.volumecontrol input{width:65px}.volumecontrol{gap:4px;font-size:10px}}
+.finalcard{padding:22px 20px;border-color:#a5d66b;background:radial-gradient(ellipse at 50% 0%,#304737,#101b24 75%);box-shadow:0 0 24px #c4ff6518;text-align:center}.finalcard .eyebrow{color:var(--lime)}.finalcard h2{margin:6px 0;font-size:clamp(24px,4vw,42px);font-weight:950;font-style:italic;letter-spacing:.06em;color:#d5ffab}.finalcard p{margin:6px 0 16px;color:#b8d1c6;font-size:13px}.finalstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.finalstats .finaltime{grid-column:1/-1}.finalstats .finaltime b{font-size:clamp(24px,4vw,40px);font-variant-numeric:tabular-nums}.finalstats div{border:1px solid #426049;border-radius:8px;padding:10px 4px;background:#0f1c1c}.finalstats small{display:block;color:#a2bcb0;font-size:10px}.finalstats b{display:block;color:#e7ffd0;font-size:clamp(15px,2.3vw,24px);margin-top:4px;overflow-wrap:anywhere}.canwrap.finalorder{border-color:#a5d66b;box-shadow:inset 0 0 36px #c4ff651a}.finalorder .stageflash b{color:#d5ffab}.finalorder .stageflash span{color:#e1f2bf}.finalcard .finaldate{margin:12px 0 0;font-size:11px;color:#91aa9e}
+/* Currency HUD: only unlocked currencies occupy space. */
+:root{--credit-color:#79bfff;--core-color:#ff83cb;--shard-color:#ffab5c}
+.metric.primary.walletmetric{border-color:#34557b;background:linear-gradient(120deg,#182c48,#111b2d)}
+.walletmetric .creditrow .label,.walletmetric .creditrow strong{color:var(--credit-color)}
+.walletmetric .corerow .label,.walletmetric .corerow strong{color:var(--core-color)}
+.walletmetric .shardrow .label,.walletmetric .shardrow strong{color:var(--shard-color)}
+.walletmetric .label{font-size:clamp(14px,1.3vw,18px);letter-spacing:.065em;font-weight:900;white-space:nowrap}
+.walletmetric .currencyrow small{font-size:12px;font-weight:650;font-variant-numeric:tabular-nums}
+.walletmetric .creditrow small{color:var(--credit-color);opacity:.88}
+.walletmetric .corerow small{color:var(--core-color);opacity:.88}
+.walletmetric.expanded{display:grid;align-content:center;gap:6px}
+.walletmetric.expanded .currencyrow{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:7px}
+.walletmetric.expanded .currencyrow+.currencyrow{border-top:1px solid #8191aa26;padding-top:5px}
+.walletmetric.expanded .currencyrow strong{font-size:clamp(15px,1.9vw,27px);text-align:right;margin:0;line-height:1.15;letter-spacing:-.035em}
+.walletmetric.expanded .currencyrow small{grid-column:1/-1;text-align:right;margin-top:1px}
+@media(max-width:520px){.walletmetric.expanded .currencyrow strong{font-size:clamp(14px,4.3vw,21px)}.walletmetric .label,.walletmetric.expanded .label{font-size:13px;letter-spacing:.035em}.walletmetric .currencyrow small{font-size:11px}}
+@media(max-width:400px){.walletmetric.expanded .currencyrow{grid-template-columns:minmax(0,1fr);row-gap:2px}.walletmetric.expanded .currencyrow strong{font-size:21px;text-align:right}.walletmetric.expanded .currencyrow small{text-align:right}}
+
+/* V22: UI editor selections. Retain DOM nodes used by the game engine. */
+#help,#pause,.shop .lineconfig,.arenahead h2,.arenahead .status,#badges,
+#comboTarget,#bestCombo,.main>.log,.wrap>.foot,
+#corePane>.coreintro:not(#coreLocked),#ascPane>.coreintro,
+#ascNext,.dashboard>.cartmetric{display:none!important}
+/* Reclaim the space of the deleted dashboard card. */
+.dashboard{grid-template-columns:minmax(0,1.55fr) repeat(2,minmax(0,1fr))}
+@media(max-width:850px){.dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard>.walletmetric{grid-column:1/-1}}
+@media(max-width:520px){.top{flex-wrap:wrap}.topactions{width:100%;justify-content:flex-end}}
+/* V23: place reset panels under OVERDRIVE and match SHARD currency. */
+.prestige.ascPanel .sectionhead,.prestige.ascPanel #shards{color:var(--shard-color)}
+/* V24: reset panels share a row where space permits; hidden ASCENSION takes no space. */
+.resetpanels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;align-items:stretch;min-width:0}
+.resetpanels>.prestige{min-width:0;display:flex;flex-direction:column}
+.resetpanels>.prestige .sectionhead{overflow-wrap:anywhere;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px}
+.resetpanels>.prestige .sectionhead span{float:none!important}
+.resetpanels>.prestige .coregrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.resetpanels>.prestige .coregrid div{min-width:0;overflow-wrap:anywhere}
+.resetpanels>.prestige>button{margin-top:auto}
+#coreLocked{display:none!important}
+/* V25: compact currency-only HUD and in-arena stage counter. */
+.dashboard{grid-template-columns:minmax(0,1fr)}
+.walletmetric,.walletmetric.expanded{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;align-items:start}
+.walletmetric .currencyrow,.walletmetric.expanded .currencyrow{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:3px;align-content:start;padding:0 10px}
+.walletmetric .currencyrow[hidden]{display:none!important}
+.walletmetric.expanded .currencyrow+.currencyrow{border-top:0;padding-top:0;border-left:1px solid #8191aa26}
+.walletmetric .currencyrow strong,.walletmetric.expanded .currencyrow strong{font-size:clamp(23px,2.7vw,36px);text-align:left;margin:0;white-space:normal;overflow-wrap:anywhere}
+.walletmetric .currencyrow small,.walletmetric.expanded .currencyrow small{text-align:left;margin:0}
+.stagebadge{display:flex;align-items:baseline;gap:8px;white-space:nowrap;margin-left:auto;color:var(--cyan);font-variant-numeric:tabular-nums}
+.stagebadge span{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--muted)}
+.stagebadge strong{font-size:clamp(17px,2vw,25px);font-weight:900;letter-spacing:-.025em}
+@media(max-width:520px){.walletmetric,.walletmetric.expanded{grid-template-columns:minmax(0,1fr);gap:6px}.walletmetric .currencyrow,.walletmetric.expanded .currencyrow{grid-template-columns:auto minmax(0,1fr);padding:4px 0;align-items:center}.walletmetric .currencyrow strong,.walletmetric.expanded .currencyrow strong{text-align:right;font-size:23px}.walletmetric .currencyrow small,.walletmetric.expanded .currencyrow small{text-align:right;grid-column:1/-1}.walletmetric.expanded .currencyrow+.currencyrow{border-left:0;border-top:1px solid #8191aa26;padding-top:6px}}
+.shardrow #hudShardIncome{color:#ffab5c}
+#coreNext:empty{display:none}
+#stats .stat-credit{color:var(--credit-color)}
+#stats .stat-core{color:var(--core-color)}
+#stats .stat-shard{color:var(--shard-color)}
+
+/* Shop currency tabs */
+.shoptabs .shopTab{color:#79bfff}
+.shoptabs .shopTab.coretab{color:#ff83cb}
+.shoptabs .shopTab.asctab{color:#ffab5c}
+.shoptabs .shopTab[aria-selected=true]{color:#79bfff;border-color:#547fa9;background:#1b304b}
+.shoptabs .shopTab.coretab[aria-selected=true]{color:#ff83cb;border-color:#a95b90;background:#43263d}
+.shoptabs .shopTab.asctab[aria-selected=true]{color:#ffab5c;border-color:#9b773c;background:#49351d}
+.finalreset{margin:8px auto 0;padding:12px 28px;border:1px solid #a5d66b;background:#233c2c;color:#d5ffab;font-weight:800;border-radius:8px;cursor:pointer}.finalreset:hover{background:#36533b}
+/* Clear summary: group lifetime records by currency tier. */
+.finalstats .final-credit{--final-accent:var(--credit-color)}
+.finalstats .final-core{--final-accent:var(--core-color)}
+.finalstats .final-shard{--final-accent:var(--shard-color)}
+.finalstats :is(.final-credit,.final-core,.final-shard){border-color:color-mix(in srgb,var(--final-accent) 40%,transparent);background:color-mix(in srgb,var(--final-accent) 5%,#101b24)}
+.finalstats :is(.final-credit,.final-core,.final-shard) :is(small,b){color:var(--final-accent)}
+.finalstats small{overflow-wrap:anywhere;line-height:1.35}
+.finalstats b{font-variant-numeric:tabular-nums}
+.finalcard .finalhistory{font-size:11px;color:#a2bcb0;margin:12px 0 0}
+</style></head>
+<body><div class="wrap">
+<header class="top"><div class="brand"><img class="logo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Crect%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%222%22%20fill%3D%22%23101a2d%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2211%22%20width%3D%222%22%20height%3D%223%22%20fill%3D%22%2342d9f0%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%229%22%20width%3D%222%22%20height%3D%225%22%20fill%3D%22%23429bf0%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%227%22%20width%3D%222%22%20height%3D%227%22%20fill%3D%22%23425ef0%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%224%22%20width%3D%222%22%20height%3D%2210%22%20fill%3D%22%236442f0%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%222%22%20width%3D%222%22%20height%3D%2212%22%20fill%3D%22%23a242f0%22%2F%3E%3C%2Fsvg%3E" alt="" width="44" height="44"><div><h1>SORT<span>//</span>OVERDRIVE</h1><small>INCREMENTAL SORTING FACTORY</small></div></div><div class="topactions"><div class="volumecontrol"><button class="smallbtn" id="sound" aria-label="サウンド切替">♪ OFF</button><label for="volume" title="マスター音量">音量</label><input id="volume" type="range" min="0" max="100" step="1" value="100" aria-label="マスター音量"><output id="volumeValue" for="volume">100%</output></div><button class="smallbtn" id="motion">FX ON</button><button class="smallbtn" id="pause">Ⅱ 停止</button><button class="smallbtn" id="help">? 遊び方</button></div></header>
+<div class="dashboard"><div class="metric primary walletmetric" id="currencyHud"><div class="currencyrow creditrow"><div class="label">◈ CREDITS</div><strong id="money">0</strong><small id="income">+0 / 秒</small></div><div class="currencyrow corerow" id="hudCoreRow" hidden><div class="label">◆ CORE</div><strong id="hudCore">0</strong><small id="hudCoreIncome" hidden>+0 CORE / 秒</small></div><div class="currencyrow shardrow" id="hudShardRow" hidden><div class="label">✦ SHARD</div><strong id="hudShard">0</strong><small id="hudShardIncome" hidden>+0 SHARD / 秒</small></div></div><div class="metric cartmetric"><div class="label">SWITCH CARTS</div><strong id="arms">01</strong><small id="armSub">移動 3.0 / 秒</small></div></div>
+<div class="layout"><main class="main"><section class="panel arena"><div class="arenahead"><div><div class="eyebrow">LIVE SORTING CHAMBER</div><h2>交換ライン</h2></div><div class="status"><span class="dot"></span><span id="status">AUTO SORTING</span></div><div class="stagebadge"><span>STAGE</span> <strong id="stage">1 / 256</strong></div></div><div class="canwrap" id="canwrap"><canvas id="canvas" aria-label="自動ソート中の短冊と交換台車"></canvas><div class="overlay"><div class="combo" id="combo">0 COMBO<small id="comboMult">×1.00 REWARD</small><small id="comboTarget">LOG BONUS / NO CAP</small></div></div><div class="badgearea" id="badges"></div><div class="quickclear" id="quickclear">✓ PERFECT SORT! <span id="quickReward"></span></div><div class="stageflash" id="stageflash"><div><b>PERFECT SORT!</b><span id="clearReward">+0 CREDITS</span></div></div></div><div class="progressbox"><div class="progline"><b>整列進捗 <span class="label"> / INVERSIONS</span></b><strong id="pct">0.0%</strong></div><div class="track"><div class="fill" id="progress"></div></div><div class="subline"><span id="inversions">残り 0 交換</span><span id="bestCombo">最高コンボ 0</span></div></div></section>
+<section class="panel finalcard" id="finalCard" hidden aria-live="polite"><div class="eyebrow">FINAL ORDER / 256 OF 256</div><h2>GAME CLEAR!</h2><p>16,384 本の短冊を完全に整列しました。ソート工場の最終目標達成！</p><div class="finalstats"><div class="finaltime"><small>プレイ時間</small><b id="finalPlayTime">00:00:00</b></div><div class="final-credit"><small>初回STAGEクリア時間</small><b id="finalFirstStage">—</b></div><div class="final-credit"><small>累計交換回数</small><b id="finalSwaps">0</b></div><div class="final-credit"><small>累計獲得CREDITS</small><b id="finalCredits">0</b></div><div class="final-core"><small>初回PRESTIGE</small><b id="finalFirstPrestige">—</b></div><div class="final-core"><small>累計PRESTIGE回数</small><b id="finalReboots">0</b></div><div class="final-core"><small>累計獲得CORE</small><b id="finalCores">0</b></div><div class="final-shard"><small>初回ASCENSION</small><b id="finalFirstAscension">—</b></div><div class="final-shard"><small>累計ASCENSION回数</small><b id="finalAscensions">0</b></div><div class="final-shard"><small>累計獲得SHARD</small><b id="finalShards">0</b></div></div><p class="finalhistory" id="finalHistoryNote" hidden>旧セーブでは一部の履歴が未記録です。≥ は確認できる累計の下限です。</p><p class="finaldate" id="finalDate"></p><button id="finalReset" class="finalreset">ゲームリセット</button></section>
+<section class="panel boostpanel" id="odPanel" hidden><div class="boostinfo"><b>⚡ OVERDRIVE</b><p id="boostdesc">60秒で充電。6秒間だけ処理速度×1.50。</p><div class="track"><div class="fill boostfill" id="boostfill"></div></div></div><button class="boostbutton" id="boost" disabled>CHARGING<small>0%</small></button></section>
+<div class="resetpanels"><section class="panel prestige"><h2 class="sectionhead">◆ PRESTIGE <span id="cores" style="float:right">0 CORE</span></h2><p id="prestigeInfo">STAGE 10 で解禁。</p><div class="coregrid" id="coreStats"></div><button id="prestige" disabled>REBOOT — LOCKED · REACH STAGE 10</button></section><section class="panel prestige ascPanel" id="ascPanel" hidden><h2 class="sectionhead">✦ ASCENSION <span id="shards" style="float:right">0 SHARD</span></h2><p id="ascInfo"></p><div class="coregrid" id="ascStats"></div><p id="ascNext"></p><button id="ascend" disabled>ASCEND — LOCKED · REACH STAGE 45</button></section>
+</div>
+<section class="panel log"><div class="loghead"><h2 class="sectionhead">SYSTEM FEED</h2><span>LIVE EVENTS</span></div><div class="logentries" id="log"></div></section></main>
+<aside class="sidebar"><section class="panel shop"><div class="shophead"><h2>✦ 強化ショップ</h2><small id="shopWallet">CREDITS</small></div><div class="shoptabs" role="tablist" aria-label="ショップ切替"><button id="normalTab" class="shopTab" role="tab" aria-selected="true" aria-controls="normalPane">◈ CREDITS</button><button id="coreTab" class="shopTab coretab" role="tab" aria-selected="false" aria-controls="corePane" hidden>◆ CORE</button><button id="ascTab" class="shopTab asctab" role="tab" aria-selected="false" aria-controls="ascPane" hidden>✦ SHARD</button></div><div id="normalPane" role="tabpanel" aria-labelledby="normalTab"><div class="shopgroup">PRODUCTION / 生産設備</div><div class="upgrades" id="upgrades"></div></div><div id="corePane" class="coreshop" role="tabpanel" aria-labelledby="coreTab" hidden><div class="coreintro">CORE残高 <b id="wallet">0 CORE</b> · REBOOT後も保持<br>累計獲得による自動ボーナスはPRESTIGE欄に表示</div><div class="coreintro" id="coreLocked" hidden style="color:#e9c7ff;border:1px solid #785c9b;border-radius:7px;margin:8px;padding:10px">LOCKED · 今回のASCENSIONで初回PRESTIGEを実行すると設備とOVERDRIVEが再解禁されます。</div><div class="shopgroup">PERMANENT / 恒久設備</div><div class="upgrades" id="coreUpgrades"></div><div class="shopgroup odheading">OVERDRIVE / 過給設備</div><div class="upgrades" id="odUpgrades"></div><div class="shopgroup">AUTOMATION / 自動化技術</div><div class="coreintro">各設備ごとに独立して解禁。FREEは必要残高を満たせばクレジットを消費せず購入できます。AUTOと併用可能。</div><div class="upgrades" id="autoODUpgrade"></div><div id="automationUpgrades"></div></div><div id="ascPane" class="ascshop" role="tabpanel" aria-labelledby="ascTab" hidden><div class="coreintro">SHARD残高 <b id="shardWallet">0</b> · ASCENSION後も保持<br>累計SHARDによるOD恒久ボーナスはASCENSION欄に表示</div><div class="shopgroup">TRANSCENDENCE / 上位技術</div><div class="upgrades" id="ascUpgrades"></div><div class="shopgroup">OD AUTOMATION / 過給設備自動化</div><div class="coreintro">FREE + AUTOを同時解禁。必要CORE残高を満たせば消費なし。解禁・設定はASCENSION後も保持。</div><div id="ascAutomation"></div></div><div class="lineconfig"><b>▥ 自動ライン拡張</b><small id="linePreview"></small></div></section>
+<section class="panel prestige"><h2 class="sectionhead" style="color:var(--cyan)">STATISTICS</h2><p id="stats"><span class="stat-credit">プレイ時間 00:00:00</span><br><span class="stat-credit">完了ステージ 0</span><br><span class="stat-credit">最高ステージ 1</span><br><span class="stat-credit">累計獲得 0 C</span><br><span class="stat-credit">交換回数 0 回</span></p></section></aside></div><div class="foot">自動保存あり · オフライン報酬なし · Space：オーバードライブ　P：一時停止　<span id="saveState">保存準備完了</span></div></div>
+<div class="toast" id="toast" role="status"></div><div class="modal" id="modal"><div class="modalinner"><h2>ソート工場へようこそ</h2><p>交換台車は短冊の下のレールを自由に移動し、左の短冊が右より高い場合に2つのパレットごと入れ替えます。固定担当区間はなく、同じレール上では追い越しできません。交換対象は排他制御し、停滞時は自動交通管制が復旧します。交換ごとにクレジットを獲得し、全て昇順になると次のステージへ進みます。最終目標はSTAGE 256の16,384本を整列することです。</p><p>連続交換でコンボ倍率が上昇。コンボはステージ開始時、または2秒間交換がない場合にリセットされます。コンボ倍率は連続交換数の対数に比例して上昇し、上限はありません。ライン規模による補正はありません。3秒未満でクリアしたステージは小さな通知のみで、演出待ちをほぼ省略します。クレジットで速度を強化し、COREで台車増設・探索範囲・自動化とOVERDRIVEを購入しましょう。初回PRESTIGEでOVERDRIVEが解禁され、充電強化Lv.60で充電0秒になります。STAGE 45からのASCENSIONでSHARD（3 × (STAGE / 50)^5、端数切捨て・最低1）を入手し、CRITICAL SORT・CORE増幅・PASSIVE CORE・OD自動化を解禁できます。ASCENSION経験後はPRESTIGE設備とOVERDRIVEが常に解禁されます。<span id="help-secret-noReset" hidden>NO RESETはPRESTIGE・ASCENSION時にCREDITSで購入した移動速度・交換速度・コンボ増幅の強化レベルを保持します。ステージと通貨は通常どおりリセットされます。</span><span id="help-secret-passiveShard" hidden>PASSIVE SHARDはASCENSION予定量に比例して生成します。</span>恒久報酬・駆動速度・再起動用資金は累計獲得COREに応じて自動的に増加します。COREを消費しても低下しません。累計獲得SHARDに応じてOD出力・充電速度が (1 + 累計SHARD / 7.2)^0.466 倍に自動強化されます。OD持続時間はCORE設備と累計SHARDの両方で伸び、最大30秒に近づきます（充電0秒による常時発動は別仕様）。SHARD消費では低下しません。ASCENSIONのOD無料購入は自動購入も同時に解禁します。エネルギー100%でオーバードライブを発動できます。</p><p>STAGE 10 からプレステージが解禁。COREは消費型の恒久通貨です。購入済みの恒久設備はREBOOT後も維持されます。初回REBOOT後にPRESTIGEタブが出現します。AUTOとFREEは通常ショップの各設備に個別に解禁でき、FREEは表示価格以上の残高が必要ですがクレジットを消費しません。OVERDRIVEはPRESTIGEショップで強化できます。PRESTIGEショップで自動OVERDRIVEを解禁すると、満充電時に自動発動します。解禁した自動化は常に有効になります。ライン規模はステージに応じて自動で拡張されます。FXをオフにすると粒子・揺れ・アニメーション演出が軽減されます。データはこのブラウザに保存されます。</p><button id="closeHelp">閉じる</button> <button id="reset" style="background:#362536;border-color:#765269;color:#ffc5c5">セーブを削除</button></div></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), canvas=$('canvas'),ctx=canvas.getContext('2d'), SAVE='sort-overdrive-v21', MAX_LINE=16384, FINAL_STAGE=256, ASCENSION_STAGE=45;
+const colors=['#42e8ee','#ff83cb','#c4ff65','#ffbe70','#a99bff','#79bfff','#fda0a0','#95ffd6','#e8aaff','#f6e48a','#6de3aa','#a9c8ff'];
+const fresh=(cores=0,coreLevels=null)=>({money:0,stage:1,levels:{move:0,swap:0,combo:0},modes:{},coreLevels:coreLevels?{...coreLevels}:{arms:0,vision:0},cores,earnedCores:0,totalSwaps:0,totalEarn:0,clears:0,highest:1,bestCombo:0,energy:0,arr:null,initial:0,runSwaps:0,reboots:0,ascensions:0,shards:0,earnedShards:0,ascLevels:{},revealedAsc:{},passiveFraction:0,shardFraction:0,physicalSwaps:0,schema11:true,schema28:true,schema46:true,schema55:true,completed:false,completedAt:null,playSeconds:0,history:{firstStage:null,missingFirstStage:false,firstPrestige:null,firstAscension:null,priorReboots:0,priorCores:0,partialPrestige:false,missingFirstPrestige:false,missingFirstAscension:false}});
+let S=fresh(),sound=false,volume=100,fx=!matchMedia('(prefers-reduced-motion: reduce)').matches,paused=false,saveOK=true,loadedBoost=0,loadedBoostTotal=0,loadedCombo=0,loadedComboTime=0,loadedStageWorkTime=0;
+try{const obj=JSON.parse(localStorage.getItem(SAVE)||localStorage.getItem('sort-overdrive-v20')||localStorage.getItem('sort-overdrive-v19')||localStorage.getItem('sort-overdrive-v18')||localStorage.getItem('sort-overdrive-v17')||localStorage.getItem('sort-overdrive-v16')||localStorage.getItem('sort-overdrive-v15')||localStorage.getItem('sort-overdrive-v14')||localStorage.getItem('sort-overdrive-v13')||localStorage.getItem('sort-overdrive-v12')||localStorage.getItem('sort-overdrive-v11')||localStorage.getItem('sort-overdrive-v10')||localStorage.getItem('sort-overdrive-v9')||localStorage.getItem('sort-overdrive-v8')||localStorage.getItem('sort-overdrive-v7')||localStorage.getItem('sort-overdrive-v6')||localStorage.getItem('sort-overdrive-v5')||localStorage.getItem('sort-overdrive-v4')||localStorage.getItem('sort-overdrive-v3')||'null');if(obj&&obj.s&&Array.isArray(obj.s.arr)&&obj.s.arr.length>=2){S={...fresh(),...obj.s,history:obj.s.history||null,schema11:!!obj.s.schema11,schema28:!!obj.s.schema28,schema46:!!obj.s.schema46,schema55:!!obj.s.schema55,levels:{...fresh().levels,...obj.s.levels},coreLevels:{...fresh().coreLevels,...obj.s.coreLevels}};loadedBoost=Math.max(0,Number(obj.boostTime)||0);loadedBoostTotal=Math.max(loadedBoost,Number(obj.boostTotal)||0);loadedCombo=Math.max(0,Math.floor(Number(obj.combo)||0));loadedComboTime=Math.max(0,Math.min(2,Number(obj.comboTime)||0));loadedStageWorkTime=Math.max(0,Number(obj.stageWorkTime)||0);sound=!!obj.sound;volume=typeof obj.volume==='number'&&Number.isFinite(obj.volume)?Math.max(0,Math.min(100,obj.volume)):100;fx=typeof obj.fx==='boolean'?obj.fx:fx;}}catch(e){}
+// Accumulate foreground, unpaused wall-clock time independently of simulation speed.
+S.playSeconds=Number.isFinite(S.playSeconds)?Math.max(0,S.playSeconds):0;
+const initialAscensions=0;
+// Earlier saves did not preserve prior CORE/reboot counts or first-reset timestamps.
+if(!S.history){const priorAsc=Math.max(0,S.ascensions-initialAscensions);S.history={firstPrestige:null,firstAscension:null,priorReboots:0,priorCores:0,partialPrestige:priorAsc>0,missingFirstPrestige:priorAsc>0||S.reboots>0,missingFirstAscension:priorAsc>0};}
+if(!Object.hasOwn(S.history,'firstStage')){S.history.firstStage=null;S.history.missingFirstStage=S.clears>0||S.highest>1||S.stage>1||S.reboots>0||S.ascensions>initialAscensions||S.completed;}
+function firstResetTime(value,missing){return missing?'記録なし':value===null?'未実行':formatPlayTime(value);}
+let playClockLast=performance.now(),playClockRunning=!document.hidden&&!paused&&!S.completed;
+function syncPlayClock(){const now=performance.now();if(playClockRunning)S.playSeconds+=Math.max(0,(now-playClockLast)/1000);playClockLast=now;playClockRunning=!document.hidden&&!paused&&!S.completed;}
+function formatPlayTime(seconds){const t=Math.floor(Math.max(0,seconds));return [Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(n=>String(n).padStart(2,'0')).join(':');}
+// Convert legacy purchased boosts into automatic lifetime bonuses. Idempotent: remove old levels.
+let legacyRefund=0;
+for(const [id,base,growth,max] of [['reward',1,1.65,120],['speed',2,1.7,100],['start',1,1.75,80]]){
+ const count=Math.min(max,Math.max(0,Math.floor(Number(S.coreLevels[id])||0)));
+ for(let l=0;l<count;l++)legacyRefund+=Math.ceil(base*growth**l*Math.exp(.004*l*l));
+ delete S.coreLevels[id];
+}
+// Old OD upgrades cost credits; do not convert them into permanent CORE purchases.
+if(!S.schema11){for(const [id,auto,free] of [['odPower',70,320],['odDuration',85,380],['odCharge',95,420]]){delete S.levels[id];for(const [mode,price] of [['auto',auto],['free',free]]){let key=mode+'_'+id;if(S.coreLevels[key])legacyRefund+=price;delete S.coreLevels[key];delete S.modes[key]}}loadedBoost=loadedBoostTotal=0;S.energy=0;S.physicalSwaps=S.totalSwaps;S.schema11=true}
+S.ascLevels={...S.ascLevels};S.modes={...S.modes};S.revealedAsc={...S.revealedAsc};
+S.shardFraction=Math.max(0,Number(S.shardFraction)||0)%1;delete S.prestigeClaimed; // Legacy V26 claim state is no longer used.
+// Retire the separate OD AUTO purchases; refund their full SHARD price once.
+for(const [id,price] of [['odPower',3],['odDuration',4],['odCharge',5]]){
+ const key='auto_'+id;
+ if(S.ascLevels[key]){S.shards+=price;if(!S.ascLevels['free_'+id])delete S.modes[key];delete S.ascLevels[key]}
+}
+S.earnedShards=Math.max(0,Number(S.earnedShards)||0,S.shards);
+// Preserve the fraction of the ongoing boost when migrating from linear SHARD bonuses.
+if(!S.schema28){const ratio=1/Math.sqrt(1+S.earnedShards/100);loadedBoost*=ratio;loadedBoostTotal*=ratio;S.schema28=true;}
+// V46: preserve the fraction of an ongoing boost when changing lifetime SHARD scaling.
+if(!S.schema46){const ratio=shardOD(S.earnedShards)/Math.sqrt(1+S.earnedShards/100);loadedBoost*=ratio;loadedBoostTotal*=ratio;S.schema46=true;}
+// The replacement uses identical prices and levels; no previously spent SHARD is lost.
+if(S.ascLevels.range!==undefined){S.ascLevels.critical=Math.max(S.ascLevels.critical||0,S.ascLevels.range||0);delete S.ascLevels.range}
+
+// Retire the rail upgrade and refund its original purchase prices once.
+for(let l=0,n=Math.min(5,Math.max(0,Math.floor(Number(S.coreLevels.rails)||0)));l<n;l++)legacyRefund+=20*5**l;
+delete S.coreLevels.rails;
+S.cores+=legacyRefund;
+S.earnedCores=Math.max(0,Number(S.earnedCores)||0,S.cores);
+// V55: retain the elapsed fraction of an in-flight OD under the new duration curve.
+if(!S.schema55){if(loadedBoostTotal>0){const duration=odDuration();loadedBoost=Math.min(1,loadedBoost/loadedBoostTotal)*duration;loadedBoostTotal=duration;}S.schema55=true;}
+loadedBoost=Math.min(30,loadedBoost);loadedBoostTotal=Math.min(30,loadedBoostTotal);
+let A=[],remaining=0,combo=loadedComboTime>0?loadedCombo:0,comboTime=loadedComboTime,stageWorkTime=loadedStageWorkTime,compactUntil=0,lastClearTone=-10,clearSweep=null,boostTime=loadedBoost,boostTotal=loadedBoostTotal,clearTime=0,autoTime=0,shopTab="normal",particles=[],floaters=[],swapsFX=[],events=[],metrics=[],lastT=performance.now(),uiTime=0,saveTime=0,shake=0,toastTimer=0,clock=0,ac=null,W=1,H=1,DPR=1;
+const defs=[
+ {id:'move',icon:'↔',name:'移動速度',base:12,growth:1.60,max:120,desc:l=>`${fmtRate(moveSpeed(l))} → ${fmtRate(moveSpeed(l+1))} マス/秒`},
+ {id:'swap',icon:'⇄',name:'交換速度',base:15,growth:1.64,max:120,desc:l=>`${fmtRate(swapSpeed(l))} → ${fmtRate(swapSpeed(l+1))} 交換/秒`},
+ {id:'combo',icon:'✦',name:'コンボ増幅',base:85,growth:1.83,max:100,desc:l=>`10倍ごとの倍率加算 +${comboGrowth(l).toFixed(2)} → +${comboGrowth(l+1).toFixed(2)}`},
+ {id:'odPower',od:true,core:true,icon:'⚡',name:'OD 出力',base:15,growth:1.18,max:100,desc:l=>`速度 ×${odSpeed(l).toFixed(2)} → ×${odSpeed(l+1).toFixed(2)}`},
+ {id:'odDuration',od:true,core:true,icon:'◷',name:'OD 持続時間',base:20,growth:1.18,max:60,desc:l=>`${odDuration(l).toFixed(2)} → ${odDuration(l+1).toFixed(2)} 秒`},
+ {id:'odCharge',od:true,core:true,icon:'↯',name:'OD 充電速度',base:25,growth:1.18,max:60,desc:l=>`${odCharge(l).toFixed(1)} → ${odCharge(l+1).toFixed(1)} 秒で満充電`}
+];
+const coreDefs=[
+ {id:'arms',icon:'▣',name:'カート増設',base:2,growth:1.8,max:63,desc:l=>`${l+1} → ${l+2} 基`},
+ {id:'vision',icon:'◎',name:'探索範囲',base:1,growth:2.0,max:14,desc:l=>`交換箇所の探索範囲 ${vision(l)} → ${vision(l+1)} マス`},
+].map(d=>({...d,core:true}));
+const automationDefs=defs.flatMap((d,i)=>(d.od?['free']:['auto','free']).map(mode=>({id:`${mode}_${d.id}`,target:d.id,mode,core:!d.od,asc:!!d.od,icon:mode==='auto'?'⟳':'◇',name:mode==='auto'?'自動購入':d.od?'無料購入 + 自動購入':'無料購入',base:mode==='auto'?[30,35,55,3,4,5][i]:[150,175,240,8,10,12][i],growth:1,max:1,desc:()=>mode==='auto'?'購入可能なら自動で強化する':d.od?'自動購入も同時解禁 / 必要CORE残高があれば消費なし':'価格以上の残高があれば消費なし'})));
+const autoODDef={id:'autoOverdrive',core:true,oneTime:true,icon:'⚡',name:'自動OVERDRIVE',base:100,growth:1,max:1,desc:()=> '満充電で自動発動'};
+const ascDefs=[
+ {id:'critical',asc:true,icon:'✴',name:'CRITICAL SORT',base:1,growth:4,max:10,desc:l=>`発動 ${Math.round(criticalChance(l)*100)}% → ${Math.round(criticalChance(l+1)*100)}% / 最大 ${criticalSize(l)} → ${criticalSize(l+1)} 本を一括整列`},
+ {id:'amplifier',asc:true,icon:'✷',name:'CORE AMPLIFIER',base:1,growth:2.5,max:30,desc:l=>`CORE獲得 ×${fmtRate(coreAmplifier(l))} → ×${fmtRate(coreAmplifier(l+1))}`},
+ {id:'passive',asc:true,icon:'◈',name:'PASSIVE CORE',base:1,growth:2.5,max:20,desc:l=>`毎秒 PRESTIGE基準量の ${passivePercent(l)}% → ${passivePercent(l+1)}%`},
+ {id:'autoPrestigeShop',asc:true,oneTime:true,icon:'⟳',name:'AUTO PRESTIGE SHOP',base:10,growth:1,max:1,desc:()=> 'PRESTIGEショップの全強化をCORE残高に応じて自動購入'},
+ {id:'noReset',asc:true,oneTime:true,icon:'↻',name:'PRESTIGE NO RESET',base:25,growth:1,max:1,desc:()=> 'PRESTIGE・ASCENSION時にCREDITS強化Lv.を保持'},
+ {id:'passiveShard',asc:true,icon:'✦',name:'PASSIVE SHARD',base:50,growth:2.5,max:15,desc:l=>`毎秒 ASCENSION予定量の ${shardPassivePercent(l)}% → ${shardPassivePercent(l+1)}%`}
+];
+const allDefs=[...defs,...coreDefs,autoODDef,...ascDefs,...automationDefs];
+function criticalChance(l=S.ascLevels.critical||0){return Math.min(10,Math.max(0,l))*.05}
+function criticalSize(l=S.ascLevels.critical||0){return l<=0?2:2**(Math.min(10,l)+2)}
+function coreAmplifier(l=S.ascLevels.amplifier||0){return 2**l}
+function passiveRate(l=S.ascLevels.passive||0){return l===0?0:.01*2**(l-1)}
+function passivePercent(l){return +(passiveRate(l)*100).toFixed(5)}
+function odUnlocked(){return S.reboots>0||S.ascensions>0}
+function noResetEnabled(){return !!S.ascLevels.noReset}
+function retainCreditLevels(old){if(old.ascLevels.noReset)for(const d of defs)if(!d.core&&!d.asc)S.levels[d.id]=old.levels[d.id]||0}
+function shardPassiveRate(l=S.ascLevels.passiveShard||0){return l===0?0:.001*2**(l-1)}
+function shardPassivePercent(l){return +(shardPassiveRate(l)*100).toFixed(6)}
+function shardPassiveIncome(){return ascensionGain()*shardPassiveRate()}
+function passiveShardTick(dt){const rate=shardPassiveIncome();if(!rate)return;S.shardFraction+=rate*dt;const gain=Math.floor(S.shardFraction+1e-9);if(gain>0){S.shardFraction=Math.max(0,S.shardFraction-gain);S.shards+=gain;S.earnedShards+=gain}}
+function coreTabVisible(){return odUnlocked()||S.ascensions>0}
+function permanentOD(){return odUnlocked()&&odCharge()===0&&(autoODEnabled()||boostTime>0)}
+function currency(d){return d.asc?'shards':d.core?'cores':'money'}
+function currencyLabel(d){return d.asc?'SHARD':d.core?'CORE':'CREDITS'}
+function levelsFor(d){return d.asc?S.ascLevels:d.core?S.coreLevels:S.levels}
+function passiveTick(dt){const rate=prestigeGain()*passiveRate();if(!rate)return;S.passiveFraction+=rate*dt;let gain=Math.floor(S.passiveFraction+1e-9);if(gain>0){S.passiveFraction=Math.max(0,S.passiveFraction-gain);S.cores+=gain;S.earnedCores+=gain}}
+
+function autoODEnabled(){return odUnlocked()&&!!S.coreLevels.autoOverdrive}
+// Lifetime SHARD scales power and charge directly, and duration with diminishing returns.
+function shardOD(c=S.earnedShards){return (1+Math.max(0,c)/7.2)**.466}
+function odSpeed(l=S.coreLevels.odPower||0){return (1.50+.10*l)*shardOD()}
+function odDuration(l=S.coreLevels.odDuration||0,c=S.earnedShards){const raw=(6+.5*Math.max(0,l))*shardOD(c);return Math.min(30,30-576/(raw+18))}
+function shardDurationMultiplier(){return odDuration()/odDuration(S.coreLevels.odDuration||0,0)}
+function odCharge(l=S.coreLevels.odCharge||0){return Math.max(0,60-l)/shardOD()}
+function unlocked(mode,id){const d=defs.find(x=>x.id===id);return !!(d?.od?S.ascLevels:S.coreLevels)[`${d?.od?'free':mode}_${id}`]}
+function enabled(mode,id){return unlocked(mode,id)}
+function free(d){return defs.includes(d)&&enabled('free',d.id)}
+const secretAscIds=new Set(['noReset','passiveShard']);
+function rememberAscReveals(){for(const d of ascDefs){if(secretAscIds.has(d.id)&&(level(d)>0||(S.ascensions>0&&S.shards>=d.base)))S.revealedAsc[d.id]=true}}
+function maskedAsc(d){return secretAscIds.has(d.id)&&!S.revealedAsc[d.id]}
+function canBuy(d){return !S.completed&&(!d.core||odUnlocked())&&(!d.asc||S.ascensions>0)&&level(d)<d.max&&S[currency(d)]>=cost(d)}
+function selectShop(tab){shopTab=tab==='asc'&&S.ascensions>0?'asc':tab==='core'&&coreTabVisible()?'core':'normal';for(const [name,id] of [['normal','normal'],['core','core'],['asc','asc']]){$(id+'Pane').hidden=shopTab!==name;$(id+'Tab').setAttribute('aria-selected',shopTab===name)}$('coreTab').hidden=!coreTabVisible();$('coreLocked').hidden=odUnlocked();$('ascTab').hidden=S.ascensions===0;$('shopWallet').textContent=shopTab==='asc'?fmt(S.shards)+' SHARD':shopTab==='core'?fmt(S.cores)+' CORE':'CREDITS'}
+function autoBuy(dt){autoTime+=dt;if(autoTime<.25)return;autoTime%=.25;let changed=[];for(const d of allDefs){if(((d.core&&S.ascLevels.autoPrestigeShop)||(defs.includes(d)&&enabled('auto',d.id)))&&buy(d,true))changed.push(d.name+' Lv.'+level(d))}if(changed.length&&clock-lastAutoLog>2){lastAutoLog=clock;log('AUTO / '+changed.join(' · '))}}
+let lastAutoLog=-10;
+function vision(l=S.coreLevels.vision){return l===0?0:Math.min(MAX_LINE,2**l)}
+function coreReward(c=S.earnedCores){return 1+(c/85)/(1+c/5000)**.4}
+function coreSpeed(c=S.earnedCores){return 1+.21*c**.75/(1+c/5000)**.4}
+function coreStart(c=S.earnedCores){return Math.round(60*c**1.15)}
+function moveSpeed(l=S.levels.move){return 3*1.20**Math.min(l,35)*1.055**Math.max(0,l-35)*coreSpeed()}
+function swapSpeed(l=S.levels.swap){return 4*1.20**Math.min(l,35)*1.055**Math.max(0,l-35)*coreSpeed()}
+function lineSize(stage=S.stage){let x=stage-1;return Math.min(MAX_LINE,24+3*x+Math.floor(.24*x*x))}
+function sizeReward(n){return Math.pow(n/24,.75)}
+function fmt(n){if(!Number.isFinite(n))return '∞';if(n<1000)return Math.floor(n).toLocaleString('en-US');const suffix=['','K','M','B','T','Qa','Qi','Sx','Sp','Oc','No'];const e=Math.floor(Math.log10(n)/3);return e<suffix.length?(n/1000**e).toFixed(n/1000**e>=100?1:2)+suffix[e]:n.toExponential(2)}
+function fmtRate(n){return n<100?n.toFixed(1):fmt(n)}
+function fmtIncome(n){if(!Number.isFinite(n))return '∞';if(n<=0)return '0';if(n<.001)return n.toExponential(2);if(n<1)return n.toFixed(3);if(n<1000)return n.toFixed(n<10?2:1);return fmt(n)}
+function inv(arr){const bit=new Int32Array(arr.length+1);let x=0;for(let i=arr.length-1;i>=0;i--){for(let k=arr[i]-1;k>0;k-=k&-k)x+=bit[k];for(let k=arr[i];k<bit.length;k+=k&-k)bit[k]++}return x}
+function randomArray(n){let a=Array.from({length:n},(_,i)=>i+1);for(let i=n-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(!inv(a))[a[0],a[1]]=[a[1],a[0]];return a}
+function level(d){return levelsFor(d)[d.id]||0}
+function cost(d){let l=level(d);return Math.ceil(d.base*d.growth**l*Math.exp((d.od||d.asc?0:d.core?.004:.009)*l*l))}
+function mult(){return coreReward()*(1+.065*(S.stage-1))*sizeReward(S.arr.length)}
+// Uncapped logarithmic reward, independent of line size.
+function comboGrowth(l=S.levels.combo){return .25+.06*l}
+function comboMult(c=combo,l=S.levels.combo){return 1+comboGrowth(l)*Math.log10(1+Math.max(0,c))}
+function clearDelay(seconds){return seconds<3||!fx?0.001:Math.min(1.7,seconds*.08)}
+// Each cart roams the entire line. A moving cart reserves both cells; a lane change reserves both lanes.
+let noWork=0,recovery=null,turn=0;
+function rails(){return 1}
+function desiredCarts(){return Math.min((S.arr.length-1)*rails(),1+S.coreLevels.arms)}
+function makeCart(id,p,lane){return {id,pos:p,lane,from:p,to:p,fromLane:lane,toLane:lane,dir:id%2?-1:1,kind:'idle',time:0,dur:1,target:-1}}
+let occupancy=null;
+function occupy(a,on){if(!occupancy)return;const n=S.arr.length-1,mark=(p,l)=>{if(p>=0&&p<n&&l>=0&&l<rails()){const k=l*n+p;if(on)occupancy[k]=a.id+1;else if(occupancy[k]===a.id+1)occupancy[k]=0}};mark(a.pos,a.lane);if(a.kind==='move'||a.kind==='shift')mark(a.to,a.toLane)}
+function occupied(p,lane,a=null){if(occupancy){const id=occupancy[lane*(S.arr.length-1)+p];return !!id&&id!==((a?.id??-1)+1)}return A.some(b=>b!==a&&((b.pos===p&&b.lane===lane)||((b.kind==='move'||b.kind==='shift')&&b.to===p&&b.toLane===lane)))}
+function syncArms(){const edges=S.arr.length-1,count=desiredCarts();
+ // New carts enter the widest unoccupied space. Existing carts are never relocated.
+ while(A.length<count){let best=-Infinity,choice=null;for(let lane=0;lane<rails();lane++){
+ const used=new Set();for(const a of A){if(a.lane===lane)used.add(a.pos);if((a.kind==='move'||a.kind==='shift')&&a.toLane===lane)used.add(a.to)}
+ const points=[-1,...[...used].sort((a,b)=>a-b),edges];let laneLoad=used.size;
+ for(let j=1;j<points.length;j++){let gap=points[j]-points[j-1]-1;if(gap<=0)continue;let score=gap-laneLoad*.1;if(score>best){best=score;choice={lane,p:Math.floor((points[j]+points[j-1])/2)}}}}
+ if(!choice)break;let id=A.length?Math.max(...A.map(a=>a.id))+1:0;A.push(makeCart(id,choice.p,choice.lane))}
+}
+function newStage(){S.completed=false;S.completedAt=null;$('canwrap').classList.remove('finalorder');$('stageflash').querySelector('b').textContent='PERFECT SORT!';S.arr=randomArray(lineSize());S.initial=remaining=inv(S.arr);A=[];noWork=0;recovery=null;turn=0;syncArms();clearTime=0;combo=0;comboTime=0;stageWorkTime=0;swapsFX=[];particles=[];floaters=[];$('stageflash').classList.remove('on');log(`STAGE ${S.stage} — ${S.arr.length} 本 / ${fmt(remaining)} 転倒`);}
+function earn(n){S.money+=n;S.totalEarn+=n;if(metrics.length&&metrics[metrics.length-1].t===clock)metrics[metrics.length-1].n+=n;else metrics.push({t:clock,n,swap:0})}
+function log(t){events.unshift({t:new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit',second:'2-digit'}),msg:t});events=events.slice(0,4);const el=$('log');if(el.closest('.log')?.classList.contains('log'))return;el.replaceChildren(...events.map(e=>{const row=document.createElement('div');row.className='entry';const time=document.createElement('time');time.textContent=e.t;const msg=document.createElement('span');msg.textContent=e.msg;row.append(time,msg);return row}));}
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),1500)}
+function save(){syncPlayClock();rememberAscReveals();try{localStorage.setItem(SAVE,JSON.stringify({s:S,sound,volume,fx,boostTime,boostTotal,combo,comboTime,stageWorkTime}));$('saveState').textContent='自動保存済';saveOK=true}catch(e){$('saveState').textContent='保存不可（ブラウザ設定を確認）';saveOK=false}}
+// Audio is independent of simulation speed. Keep the existing 100% loudness.
+let masterAudio=null,audioInput=null,lastSwapAudio=-Infinity,criticalUntil=-Infinity,swapWindowStart=-Infinity,swapWindowCount=0,lastSwapRate=0,swapNoteIndex=0;
+const voices=new Set(),MAX_VOICES=8;
+function syncVolume(){if(masterAudio){const t=ac.currentTime;const g=masterAudio.gain;if(typeof g.cancelAndHoldAtTime==='function')g.cancelAndHoldAtTime(t);else{const current=g.value;g.cancelScheduledValues(t);g.setValueAtTime(current,t)}g.setTargetAtTime(sound?volume/100:0,t,.015)}}
+function volumeUI(){$('volume').value=volume;$('volumeValue').textContent=volume+'%';$('sound').textContent=sound?'♪ ON':'♪ OFF';syncVolume()}
+function ensureAudio(){if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(!masterAudio){const limiter=ac.createDynamicsCompressor();limiter.threshold.value=-19;limiter.knee.value=8;limiter.ratio.value=8;limiter.attack.value=.003;limiter.release.value=.12;audioInput=ac.createGain();audioInput.gain.value=1.65;masterAudio=ac.createGain();masterAudio.gain.value=sound?volume/100:0;audioInput.connect(limiter);limiter.connect(masterAudio);masterAudio.connect(ac.destination)}return ac}
+// Never cut an active voice short. Suppress new notes via the existing gates.
+function tone(freq=380,dur=.06,type='sine',gain=.028,delay=0,glide=true,group='ui'){if(!sound||volume===0)return;try{ensureAudio();if(ac.state!=='running')return;let t=ac.currentTime+delay+.008;let overlap=0;for(const v of voices)if(v.start<t+dur+.005&&v.end>t)overlap++;if(overlap>=MAX_VOICES||voices.size>=32)return;let o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);if(glide)o.frequency.exponentialRampToValueAtTime(freq*1.18,t+dur);g.gain.value=0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gain,t+Math.min(.006,dur/4));g.gain.exponentialRampToValueAtTime(.0001,t+dur);g.gain.linearRampToValueAtTime(0,t+dur+.004);o.connect(g).connect(audioInput);const v={o,g,start:t,end:t+dur+.006,group};voices.add(v);o.onended=()=>{voices.delete(v);o.disconnect();g.disconnect()};o.start(t);o.stop(v.end)}catch(e){}}
+function barPitch(value,n=S.arr.length){return 440*4**(Math.max(0,Math.min(1,(value-1)/Math.max(1,n-1))))}
+function swapSound(v1,v2){if(!sound||volume===0)return;try{ensureAudio();if(ac.state!=='running')return;const t=ac.currentTime;if(t-swapWindowStart>=.25){lastSwapRate=t-swapWindowStart<1?swapWindowCount/Math.max(.25,t-swapWindowStart):0;swapWindowStart=t;swapWindowCount=0}swapWindowCount++;const rate=Math.max(lastSwapRate,swapWindowCount*4);if((clearSweep&&clock<clearSweep.start+clearSweep.duration)||t<criticalUntil)return;
+ const rapid=rate>=40, interval=rapid?.034:.068;if(t-lastSwapAudio<interval)return;lastSwapAudio=t;
+ const high=barPitch(Math.max(v1,v2)),low=barPitch(Math.min(v1,v2));
+ if(rapid){tone((swapNoteIndex++%2)?low:high,.038,'sine',.050,0,false,'swap')}
+ else{tone(high,.042,'sine',.063,0,false,'swap');tone(low,.042,'sine',.060,.012,false,'swap');tone(high,.030,'triangle',.009,0,false,'swap');tone(low,.030,'triangle',.008,.012,false,'swap')}
+ }catch(e){}}
+
+// A clear sweep uses sorted ranks from left to right, sampling very large lines.
+// No extra simulation delay is introduced; quick clears use a short audio-only sweep.
+function startClearSweep(quick){
+ const duration=quick?.24:clearTime, n=S.arr.length;
+ if(quick&&clock-lastClearTone<.75)return;
+ const count=Math.min(n,quick?8:Math.max(2,Math.min(48,Math.floor(duration/.030))));
+ const notes=Array.from({length:count},(_,i)=>S.arr[Math.round(i*(n-1)/Math.max(1,count-1))]);
+ criticalUntil=-Infinity;clearSweep={start:clock,duration,n,notes,next:0,visual:!quick};lastClearTone=clock;
+ advanceClearSweep();
+}
+function advanceClearSweep(){
+ const q=clearSweep;if(!q)return;
+ const span=Math.max(.001,q.duration-.035), elapsed=clock-q.start;
+ while(q.next<q.notes.length&&elapsed+1e-8>=span*q.next/Math.max(1,q.notes.length-1)){
+  const due=span*q.next/Math.max(1,q.notes.length-1), value=q.notes[q.next++];
+  // Avoid a burst of overdue notes after a long frame.
+  if(elapsed-due<=.065)tone(barPitch(value,q.n),.032,'sine',.071,0,false,'clear');
+ }
+ if(elapsed>=q.duration)clearSweep=null;
+}
+function action(a,kind,to,dur,lane=a.lane){occupy(a,false);a.kind=kind;a.from=a.pos;a.to=to;a.fromLane=a.lane;a.toLane=lane;a.time=0;a.dur=Math.max(.001,dur);occupy(a,true)}
+// A swap reserves its entire inclusive bar interval atomically. Carts on rails
+// are not locked by a sorting interval. No hold-and-wait for conflicting intervals.
+function bounds(a){return [a.left??a.pos,a.end??a.pos+1]}
+function locked(i,a,j=i+1){return A.some(b=>{if(b===a||b.kind!=='swap')return false;const [l,r]=bounds(b);return l<=j&&r>=i})}
+function swapEnd(a){return isInversion(a.pos)&&!locked(a.pos,a)?a.pos+1:-1}
+function criticalBounds(a){const p=a.pos,n=S.arr.length,size=Math.min(n,criticalSize());let lo=0,hi=n-1;
+ for(const b of A){if(b===a||b.kind!=='swap')continue;const [l,r]=bounds(b);if(l<=p+1&&r>=p)return null;if(r<p)lo=Math.max(lo,r+1);else if(l>p+1)hi=Math.min(hi,l-1)}
+ const len=Math.min(size,hi-lo+1);if(len<3)return null;
+ const l=Math.max(lo,Math.min(hi-len+1,p-Math.floor((len-2)/2)));return [l,l+len-1];
+}
+function beginSwap(a,j){a.target=a.pos;a.left=a.pos;a.end=j;a.critical=false;a.sorted=null;
+ if(criticalChance()>0&&Math.random()<criticalChance()){const b=criticalBounds(a);if(b){[a.left,a.end]=b;a.critical=true}}
+ action(a,'swap',a.pos,1/swapSpeed());
+}
+// Merge-count works on arbitrary rank subsets in O(k log k).
+function blockInversions(values){const a=values.slice(),tmp=new Array(a.length);let count=0;
+ for(let width=1;width<a.length;width*=2)for(let l=0;l<a.length;l+=2*width){const m=Math.min(l+width,a.length),r=Math.min(l+2*width,a.length);let i=l,j=m,k=l;while(i<m&&j<r){if(a[i]<=a[j])tmp[k++]=a[i++];else{tmp[k++]=a[j++];count+=m-i}}while(i<m)tmp[k++]=a[i++];while(j<r)tmp[k++]=a[j++];for(k=l;k<r;k++)a[k]=tmp[k]}
+ return {count,sorted:a};
+}
+function isInversion(i){return i>=0&&i<S.arr.length-1&&S.arr[i]>S.arr[i+1]}
+let inversionBits=null,indexedArray=null;
+function refreshInversions(l=0,r=S.arr.length-2){
+ if(indexedArray!==S.arr){indexedArray=S.arr;inversionBits=new Uint32Array(Math.ceil((S.arr.length-1)/32));l=0;r=S.arr.length-2}
+ for(let i=Math.max(0,l),end=Math.min(r,S.arr.length-2);i<=end;i++){const mask=1<<(i&31),word=i>>>5;if(isInversion(i))inversionBits[word]|=mask;else inversionBits[word]&=~mask}
+}
+function nextInversion(i,dir){if(indexedArray!==S.arr)refreshInversions();const hi=S.arr.length-2;if(dir>0){i=Math.max(0,i);if(i>hi)return -1;let w=i>>>5,b=(inversionBits[w]&(-1<<(i&31)))>>>0;while(!b&&++w<inversionBits.length)b=inversionBits[w];return b?(w*32+31-Math.clz32((b&-b)>>>0)):-1;}i=Math.min(hi,i);if(i<0)return -1;let w=i>>>5,b=(inversionBits[w] & (0xffffffff>>>(31-(i&31))))>>>0;while(!b&&--w>=0)b=inversionBits[w];return b?w*32+31-Math.clz32(b):-1;}
+
+function reserved(i,a){return A.some(b=>b!==a&&b.target===i)||locked(i,a)}
+// Sum the old per-inversion logarithmic rewards without millions of iterations.
+function comboReward(before,delta){let sum=0;if(delta<=256){for(let k=1;k<=delta;k++)sum+=comboMult(before+k);return sum}
+ const x=before+1,y=x+delta;
+ // log(y!) - log(x!), evaluated with log1p to avoid cancellation.
+ let z=delta*Math.log(x)+(y+.5)*Math.log1p(delta/x)-delta+1/(12*y)-1/(12*x);
+ // For small x, replace the Stirling endpoint with its exact value.
+ if(x<32){let exact=0;for(let k=2;k<=x;k++)exact+=Math.log(k);z+=(x+.5)*Math.log(x)-x+.5*Math.log(2*Math.PI)+1/(12*x)-exact}
+ return delta+comboGrowth()*z/Math.LN10;
+}
+let lastCriticalAudio=-Infinity,lastCriticalLog=-Infinity;
+function criticalSound(sorted,delta){if(!sound||volume===0||(clearSweep&&clock<clearSweep.start+clearSweep.duration))return;try{ensureAudio();if(ac.state!=='running')return;const t=ac.currentTime,large=delta>=128,medium=delta>=16,gap=large?.65:medium?.48:.34;if(t-lastCriticalAudio<gap||t<criticalUntil)return;lastCriticalAudio=t;const count=Math.min(sorted.length,large?7:medium?4:2),spacing=large?.035:.028,duration=large?.055:.045;criticalUntil=t+(count-1)*spacing+duration;for(let k=0;k<count;k++){const value=sorted[Math.round(k*(sorted.length-1)/Math.max(1,count-1))];tone(barPitch(value),duration,'sine',large?.075:medium?.066:.058,k*spacing,false,'critical')}}catch(e){}}
+function waitCart(a){action(a,'wait',a.pos,Math.min(.2,1/moveSpeed()))}
+function stepCart(a,dir){let next=a.pos+dir,edges=S.arr.length-1;if(next<0||next>=edges)return false;
+ if(!occupied(next,a.lane,a)){action(a,'move',next,1/moveSpeed());return true}
+ // Switch to an adjacent free track. A switch takes time and reserves its endpoints.
+ for(const l of [a.lane-1,a.lane+1])if(l>=0&&l<rails()&&!occupied(a.pos,l,a)&&!occupied(next,l,a)){action(a,'shift',a.pos,1.1/moveSpeed(),l);return true}
+ return false}
+function reachableOnTrack(a,j){if(rails()>1)return true;return !A.some(b=>b!==a&&b.lane===a.lane&&((b.pos>a.pos&&b.pos<=j)||(b.pos<a.pos&&b.pos>=j)))}
+function decide(a){const p=a.pos,hi=S.arr.length-2;let v=vision();
+ let end=swapEnd(a);if(end>=0){beginSwap(a,end);return}
+ a.target=-1;let target=-1;
+ if(v>0){let lo=Math.max(0,p-v),upper=Math.min(hi,p+v);if(rails()===1){for(const b of A)if(b!==a){if(b.pos<p)lo=Math.max(lo,b.pos+1);else if(b.pos>p)upper=Math.min(upper,b.pos-1)}}
+ let left=nextInversion(p-1,-1),right=nextInversion(p+1,1);
+ while((left>=lo&&left>=0)||(right>=0&&right<=upper)){const dl=left>=lo&&left>=0?p-left:Infinity,dr=right>=0&&right<=upper?right-p:Infinity;const useLeft=dl<dr||(dl===dr&&a.dir<0),j=useLeft?left:right;// Jump over occupied swap intervals in one operation instead of testing every edge.
+ const dir=useLeft?-1:1;let skip=j;for(const b of A){if(b===a)continue;if(b.target===j)skip=dir<0?Math.min(skip,j-1):Math.max(skip,j+1);if(b.kind==='swap'){const l=b.left??b.pos,r=b.end??b.pos+1;if(l<=j+1&&r>=j)skip=dir<0?Math.min(skip,l-2):Math.max(skip,r+1)}}
+ if(skip===j){target=j;break}if(useLeft)left=nextInversion(skip,-1);else right=nextInversion(skip,1);}}
+
+ if(target>=0){a.target=target;a.dir=Math.sign(target-p)}else if(p+a.dir<0||p+a.dir>hi)a.dir*=-1;
+ if(stepCart(a,a.dir))return;
+ // A blocked cart briefly waits or reverses; no fixed service territory.
+ if(target<0&&Math.random()<.42){a.dir*=-1;if(stepCart(a,a.dir))return}
+ waitCart(a)
+}
+// Fail-safe: after sustained inactivity, drain pending actions, then guide the nearest
+// cart directly to an inversion. The nearest cart has no intervening cart on its lane.
+// Other carts yield until one actual adjacent swap is completed; no teleport or free swaps.
+function recoverPlan(){let best=Infinity,pick=null;for(const a of A){for(const j of [nextInversion(a.pos,-1),nextInversion(a.pos,1)])if(j>=0&&Math.abs(j-a.pos)<best){best=Math.abs(j-a.pos);pick={cart:a,target:j}}if(best===0)break}return pick}
+function decideRecovery(a){const j=recovery.target;if(a.pos===j){if(isInversion(j)&&!locked(j,a))beginSwap(a,j+1);else recovery=null;return}if(!stepCart(a,Math.sign(j-a.pos)))waitCart(a)}
+function finishSwap(a){const [i,j]=bounds(a);let delta,v1=S.arr[a.pos],v2=S.arr[a.pos+1],sorted=null;
+ if(a.critical){const result=blockInversions(S.arr.slice(i,j+1));delta=result.count;sorted=result.sorted;if(!delta)return;for(let k=0;k<sorted.length;k++)S.arr[i+k]=sorted[k];}
+ else{if(!(v1>v2))return;delta=1;[S.arr[a.pos],S.arr[a.pos+1]]=[v2,v1]}
+ refreshInversions(i-1,j);remaining-=delta;noWork=0;if(recovery?.cart===a)recovery=null;S.totalSwaps+=delta;S.runSwaps+=delta;S.physicalSwaps++;if(a.critical){S.criticalCount=(S.criticalCount||0)+1;S.criticalInversions=(S.criticalInversions||0)+delta}
+ let before=combo;combo+=delta;comboTime=2;S.bestCombo=Math.max(combo,S.bestCombo);const reward=comboReward(before,delta)*mult();earn(reward);metrics[metrics.length-1].swap+=delta;
+ if(fx&&(clock-lastEffectAt>=.025||a.critical&&clock-lastCriticalEffectAt>=.08)){lastEffectAt=clock;if(a.critical)lastCriticalEffectAt=clock;const g=geom(),x=g.x+(i+j+1)*g.step/2,y=g.base-5,c=a.critical?'#efb6ff':colors[a.id%colors.length];for(let k=0;k<(a.critical?Math.min(42,8+Math.ceil(Math.sqrt(delta))):boostTime>0?7:4);k++){if(particles.length>=350)break;particles.push({x:a.critical?g.x+(i+Math.random()*(j-i+1))*g.step:x,y,vx:(Math.random()-.5)*180,vy:-30-Math.random()*140,life:.32+Math.random()*.3,max:.62,c})}
+ if(floaters.length<38)floaters.push({x,y:y-8,text:a.critical?'CRITICAL −'+fmt(delta)+' · +'+fmt(reward):'+'+(reward<10?reward.toFixed(1):fmt(reward)),t:0,c:a.critical?'#efb6ff':boostTime>0?'#ffd87e':'#c4ff65'});
+ if(a.critical){if(swapsFX.length<24)swapsFX.push({i,j,t:0,d:.48});shake=Math.min(6,2+Math.log10(delta+1));}}
+ if(Math.floor(combo/10)>Math.floor(before/10)){if(fx&&clock-lastPop>.12){lastPop=clock;$('combo').classList.remove('pop');$('combo').classList.add('pop');shake=Math.max(shake,Math.min(4,1+combo/60))}}
+ if(a.critical){criticalSound(sorted,delta);if(clock-lastCriticalLog>.8){lastCriticalLog=clock;log(`✴ CRITICAL SORT / ${j-i+1} 本 · −${fmt(delta)} 転倒 · +${fmt(reward)} C`)}}else swapSound(v1,v2);
+ if(remaining===0)clearStage();}
+let lastPop=-10,lastEffectAt=-Infinity,lastCriticalEffectAt=-Infinity;
+function clearStage(){if(S.completed)return;if(S.clears===0&&S.history.firstStage===null&&!S.history.missingFirstStage){syncPlayClock();S.history.firstStage=S.playSeconds;}let reward=Math.ceil((S.arr.length*2+S.initial*.16)*mult());earn(reward);S.clears++;clearTime=clearDelay(stageWorkTime);for(const a of A)a.kind='idle';
+ if(S.stage===FINAL_STAGE){completeGame(true);return}
+ const quick=clearTime<=.001;
+ if(quick){$('quickReward').textContent=`STAGE ${S.stage} · +${fmt(reward)} C`;$('quickclear').classList.add('on');compactUntil=clock+1.1;$('stageflash').classList.remove('on')}
+ else{$('quickclear').classList.remove('on');compactUntil=0;$('clearReward').textContent='+'+fmt(reward)+' CREDITS';$('stageflash').classList.add('on')}
+ log(`PERFECT SORT! STAGE ${S.stage} 完了 / +${fmt(reward)} C`);
+ startClearSweep(quick)
+ if(fx&&!quick){shake=5;for(let j=0;j<95;j++)particles.push({x:W/2,y:H*.42,vx:(Math.random()-.5)*520,vy:(Math.random()-.65)*330,life:1+Math.random()*.7,max:1.7,c:colors[j%colors.length]})}save()}
+
+function completeGame(animate){
+ syncPlayClock();S.completed=true;syncPlayClock();S.completedAt=S.completedAt||new Date().toISOString();S.stage=FINAL_STAGE;S.highest=Math.max(S.highest,FINAL_STAGE);remaining=0;boostTime=boostTotal=0;recovery=null;noWork=0;for(const a of A)a.kind='idle';
+ compactUntil=0;$('quickclear').classList.remove('on');$('canwrap').classList.add('finalorder');
+ clearTime=animate?(fx?3.2:.65):0;
+ $('stageflash').querySelector('b').textContent='GAME CLEAR!';$('clearReward').textContent='FINAL ORDER · 16,384 / 16,384';
+ $('stageflash').classList.toggle('on',animate&&fx);
+ if(animate){startClearSweep(false);if(fx){shake=4;for(let j=0;j<130;j++)particles.push({x:W/2,y:H*.42,vx:(Math.random()-.5)*560,vy:(Math.random()-.7)*350,life:1.2+Math.random()*1.4,max:2.6,c:colors[j%colors.length]})}log('★ GAME CLEAR! STAGE 256 / 16,384 本の整列完了');save()}
+}
+function tick(dt){clock+=dt;advanceClearSweep();if(compactUntil>0&&clock>=compactUntil){compactUntil=0;$('quickclear').classList.remove('on')}
+ if(S.completed){if(clearTime>0){clearTime=Math.max(0,clearTime-dt);if(!clearTime)$('stageflash').classList.remove('on')}return}
+ if(clearTime>0){clearTime-=dt;if(clearTime<=0){S.stage++;S.highest=Math.max(S.highest,S.stage);newStage();save()}return}
+ stageWorkTime+=dt;
+ autoBuy(dt);
+ passiveTick(dt);
+ passiveShardTick(dt);
+ if(odUnlocked()&&odCharge()===0)S.energy=100;
+ if(autoODEnabled()&&S.energy>=100&&boostTime<=0)activate(true);
+ const perm=permanentOD(), boosted=perm?dt:Math.min(boostTime,dt);if(perm){boostTime=boostTotal=Math.max(odDuration(),1);S.energy=100}else if(boostTime>0){boostTime=Math.max(0,boostTime-dt);if(boostTime===0)log('OVERDRIVE 終了');}else if(odUnlocked()){S.energy=odCharge()===0?100:Math.min(100,S.energy+dt*100/odCharge())}if(comboTime>0){comboTime-=dt;if(comboTime<=0)combo=0;}
+ // Event-based shared simulation time: all carts advance together, then finish their actions.
+ let rest=dt+boosted*(odSpeed()-1),loops=0;if(!recovery&&A.length<desiredCarts())syncArms();
+ occupancy=new Int16Array((S.arr.length-1)*rails());for(const a of A)occupy(a,true);
+ const deadline=performance.now()+8;
+ while(rest>1e-9&&loops++<2000&&clearTime<=0){
+   if((loops&15)===0&&performance.now()>deadline)break;
+   const threshold=Math.max(2,Math.min(15,(S.arr.length-1)*.5/moveSpeed()+2/swapSpeed()));
+   if(!recovery&&noWork>threshold)recovery={cart:null,target:-1};
+   if(recovery&&!recovery.cart&&!A.some(a=>a.kind!=='idle')){recovery=recoverPlan();if(!recovery)break;}
+   for(let j=0;j<A.length;j++){const a=A[(j+turn)%A.length];if(a.kind!=='idle')continue;if(recovery){if(recovery.cart===a)decideRecovery(a)}else decide(a)}
+   turn=(turn+1)%Math.max(1,A.length);
+   const running=A.filter(a=>a.kind!=='idle');if(!running.length){if(recovery){recovery=null;continue}break}
+   let elapsed=rest;for(const a of running)elapsed=Math.min(elapsed,Math.max(0,a.dur-a.time));
+   noWork+=elapsed;rest-=elapsed;for(const a of running)a.time+=elapsed;
+   for(const a of running){if(a.time+1e-8<a.dur)continue;const kind=a.kind;occupy(a,false);if(kind==='move'||kind==='shift'){a.pos=a.to;a.lane=a.toLane}else if(kind==='swap')finishSwap(a);a.kind='idle';occupy(a,true);if(kind==='swap')a.target=-1;if(clearTime>0)break}
+ }
+ occupancy=null;
+}
+function buy(d,automatic=false){rememberAscReveals();if(!canBuy(d))return false;const l=level(d),wallet=currency(d),price=cost(d);if(!free(d))S[wallet]-=price;levelsFor(d)[d.id]=l+1;if(d.asc&&d.mode==='free'){S.modes['auto_'+d.target]=true;S.modes['free_'+d.target]=true}if(d.id==='arms'&&clearTime<=0){recovery=null;syncArms()};if(!automatic){log(`${d.icon} ${d.name}${d.target?' / '+defs.find(x=>x.id===d.target).name:''} Lv.${l+1} に強化`);tone(600,.13,'triangle',.04);save();updateUI()}return true}
+function activate(automatic=false){if(S.completed||!odUnlocked()||paused||clearTime>0)return;if(odCharge()===0)S.energy=100;if(!automatic&&permanentOD()&&!autoODEnabled()){boostTime=boostTotal=0;S.energy=100;save();updateUI();return}if(S.energy<100||boostTime>0)return;S.energy=0;boostTime=boostTotal=odDuration();log('⚡ '+(automatic?'AUTO ':'')+'OVERDRIVE 起動！ 速度×'+odSpeed().toFixed(2));tone(180,.4,'sawtooth',.035);shake=3;save();updateUI()}
+function prestigeGain(){if(S.stage<10)return 0;const swaps=Math.sqrt(S.runSwaps/1100),x=(S.stage-9)/2;const a=Math.floor(5+(Math.floor(3+Math.pow(x,1.55)+swaps)*4-5)*Math.min(1,(S.stage-10)/10));const b=Math.floor(5+(Math.floor(3+Math.pow(x,1.8)+swaps)*4-5)*Math.min(1,(S.stage-10)/5));return Math.floor((a+b)/2)*coreAmplifier()}
+function reboot(){if(S.completed||S.stage<10)return;let g=prestigeGain();if(!g)return;syncPlayClock();rememberAscReveals();let old=S;S=fresh(old.cores+g,old.coreLevels);S.history={...old.history};if(S.history.firstPrestige===null&&!S.history.missingFirstPrestige)S.history.firstPrestige=old.playSeconds;S.revealedAsc={...old.revealedAsc};retainCreditLevels(old);S.modes={...old.modes};S.ascensions=old.ascensions;S.shards=old.shards;S.earnedShards=old.earnedShards;S.ascLevels={...old.ascLevels};S.passiveFraction=old.passiveFraction;S.shardFraction=old.shardFraction;S.physicalSwaps=old.physicalSwaps;S.criticalCount=old.criticalCount||0;S.criticalInversions=old.criticalInversions||0;S.earnedCores=old.earnedCores+g;S.money=coreStart();S.reboots=old.reboots+1;S.totalSwaps=old.totalSwaps;S.totalEarn=old.totalEarn;S.clears=old.clears;S.highest=old.highest;S.bestCombo=old.bestCombo;S.playSeconds=old.playSeconds;boostTime=boostTotal=0;clearSweep=null;lastClearTone=-10;autoTime=0;metrics=[];compactUntil=0;$('quickclear').classList.remove('on');newStage();selectShop("core");log(`REBOOT 完了！ CORE +${g} / 残高 ${S.cores}`);save();updateUI()}
+function ascensionGain(){return S.stage<ASCENSION_STAGE?0:Math.max(1,Math.floor(3*Math.pow(Math.min(S.stage,FINAL_STAGE)/50,5)))}
+function ascend(){if(S.completed)return;let gain=ascensionGain();if(!gain)return;syncPlayClock();rememberAscReveals();let old=S;S=fresh();S.history={...old.history,priorReboots:old.history.priorReboots+old.reboots,priorCores:old.history.priorCores+old.earnedCores};if(S.history.firstAscension===null&&!S.history.missingFirstAscension)S.history.firstAscension=old.playSeconds;S.revealedAsc={...old.revealedAsc};retainCreditLevels(old);S.ascensions=old.ascensions+1;S.shards=old.shards+gain;S.earnedShards=old.earnedShards+gain;S.shardFraction=old.shardFraction;S.ascLevels={...old.ascLevels};for(const d of defs.filter(d=>d.od))for(const m of ['auto','free']){let key=m+'_'+d.id;if(old.modes[key]!==undefined)S.modes[key]=old.modes[key]}S.totalSwaps=old.totalSwaps;S.physicalSwaps=old.physicalSwaps;S.criticalCount=old.criticalCount||0;S.criticalInversions=old.criticalInversions||0;S.totalEarn=old.totalEarn;S.clears=old.clears;S.highest=old.highest;S.bestCombo=old.bestCombo;S.playSeconds=old.playSeconds;boostTime=boostTotal=0;clearSweep=null;lastClearTone=-10;autoTime=0;metrics=[];compactUntil=0;$('quickclear').classList.remove('on');newStage();selectShop('asc');log(`✦ ASCENSION 完了！ SHARD +${gain}`);save();updateUI()}
+function buildShop(){rememberAscReveals();function add(d,parent){let b=document.createElement('button');b.className='upgrade';b.id='up-'+d.id;b.innerHTML=`<span class="uicon" id="icon-${d.id}">${maskedAsc(d)?'？':d.icon}</span><span><span class="utitle"><span id="name-${d.id}">${maskedAsc(d)?'？？？':d.name}</span><span class="level" id="lv-${d.id}"></span></span><span class="udesc" id="desc-${d.id}"></span></span><span class="price" id="price-${d.id}"></span>`;b.onclick=()=>buy(d);parent.append(b)}
+ for(const d of defs)add(d,$(d.od?'odUpgrades':'upgrades'));
+ for(const d of coreDefs)add(d,$('coreUpgrades'));for(const d of ascDefs)add(d,$('ascUpgrades'));
+ add(autoODDef,$('autoODUpgrade'));
+ for(const d of defs){let g=document.createElement('div');g.className='automationgroup';let h=document.createElement('h3');h.textContent=d.icon+' '+d.name;g.append(h);for(const a of automationDefs.filter(x=>x.target===d.id))add(a,g);$(d.od?'ascAutomation':'automationUpgrades').append(g)}
+ $('normalTab').onclick=()=>selectShop('normal');$('coreTab').onclick=()=>selectShop('core');$('ascTab').onclick=()=>selectShop('asc');selectShop('normal');}
+function statisticsHTML(){
+ const row=(tier,text)=>`<span class="stat-${tier}">${text}</span>`;
+ const rows=[`プレイ時間 ${formatPlayTime(S.playSeconds)}`,`完了ステージ ${fmt(S.clears)}`,`最高ステージ ${S.highest}`,`累計獲得 ${fmt(S.totalEarn)} C`,`交換回数 ${fmt(S.physicalSwaps)} 回`].map(text=>row('credit',text));
+ if(S.reboots>0||S.ascensions>0)rows.push(row('core',`REBOOT ${fmt(S.reboots)} 回${S.ascensions>0?'（現ASCENSION）':''}`));
+ if(S.ascensions>0){rows.push(row('shard',`ASCENSION ${fmt(S.ascensions)} 回`));rows.push(row('shard',`CRITICAL ${fmt(S.criticalCount||0)} 回 / ${fmt(S.criticalInversions||0)} 転倒`));}
+ return rows.join('<br>');
+}
+function updateUI(){rememberAscReveals();for(const id of secretAscIds)$('help-secret-'+id).hidden=!S.revealedAsc[id];metrics=metrics.filter(m=>clock-m.t<=3);let elapsed=Math.min(3,Math.max(.25,clock)),n=metrics.reduce((s,m)=>s+m.n,0),sw=metrics.reduce((s,m)=>s+m.swap,0);$('money').textContent=fmt(S.money);const showCore=coreTabVisible(),showShard=S.ascensions>0;$('hudCoreRow').hidden=!showCore;$('hudShardRow').hidden=!showShard;$('currencyHud').classList.toggle('expanded',showCore||showShard);$('hudCore').textContent=fmt(S.cores);$('hudShard').textContent=fmt(S.shards);$('hudShardIncome').hidden=!showShard||!(S.ascLevels.passiveShard>0);$('hudShardIncome').textContent='+'+fmtIncome(paused||S.completed||clearTime>0?0:shardPassiveIncome())+' SHARD / 秒';$('income').textContent='+'+fmtIncome(paused||S.completed?0:n/elapsed)+' C / 秒';const passiveUnlocked=(S.ascLevels.passive||0)>0;$('hudCoreIncome').hidden=!showCore||!passiveUnlocked;$('hudCoreIncome').textContent='+'+fmtIncome(paused||S.completed?0:prestigeGain()*passiveRate())+' CORE / 秒';$('stage').textContent=S.stage+' / '+FINAL_STAGE;$('arms').textContent=String(A.length).padStart(2,'0');$('armSub').textContent='移動 '+fmtRate(moveSpeed()*(boostTime>0?odSpeed():1))+' / 秒 · '+rails()+' レール';$('status').textContent=S.completed?'GAME CLEAR':paused?'PAUSED':clearTime>0?'COMPLETE':boostTime>0?'OVERDRIVE':'AUTO SORTING';let p=S.initial>0?100*(1-remaining/S.initial):100;$('pct').textContent=p.toFixed(1)+'%';$('progress').style.width=p+'%';$('inversions').textContent='残り '+fmt(remaining)+' / '+fmt(S.initial)+' 転倒';$('bestCombo').textContent='最高コンボ '+fmt(S.bestCombo);$('combo').firstChild.nodeValue=combo+' COMBO';$('comboMult').textContent='×'+comboMult().toFixed(2)+' REWARD';$('comboTarget').textContent='LOG BONUS · (COMBO+1) ×10 → +'+comboGrowth().toFixed(2);$('canwrap').style.minHeight=(220+20*(rails()-1))+'px';$('badges').innerHTML=`${A.length} CART${A.length>1?'S':''} / ${rails()} TRACK${rails()>1?'S':''}<br>${recovery?'TRAFFIC CONTROL':A.filter(a=>a.kind==='wait').length+' WAITING'} · NO PASSING`;let b=$('boost');b.disabled=paused||S.energy<100||boostTime>0||clearTime>0;b.className='boostbutton'+(boostTime>0?(clearTime>0?' active hold':' active'):S.energy>=100?' ready':'');b.innerHTML=boostTime>0?`${clearTime>0?'OD HOLD':'OVERDRIVE!'}<small>${boostTime.toFixed(1)}s ${clearTime>0?'持越し':'REMAIN'}</small>`:S.energy>=100?'ACTIVATE!<small>SPACE / CLICK</small>':`CHARGING<small>${Math.floor(S.energy)}%</small>`;$('boostfill').style.width=(boostTime>0?boostTime/Math.max(.001,boostTotal)*100:S.energy)+'%';$('canwrap').classList.toggle('over',boostTime>0&&clearTime<=0);$('boostdesc').textContent=`${odCharge().toFixed(1)}秒で充電 / ${odDuration().toFixed(2)}秒間 ×${odSpeed().toFixed(2)}速度`;
+ for(const d of allDefs){let l=level(d),max=l>=d.max,masked=maskedAsc(d);if(secretAscIds.has(d.id)){$('name-'+d.id).textContent=masked?'？？？':d.name;$('icon-'+d.id).textContent=masked?'？':d.icon}$('lv-'+d.id).textContent=(masked||d.mode||d.oneTime)?'':'Lv.'+l;$('desc-'+d.id).textContent=masked?'？？？':max?((d.mode||d.oneTime)?'恒久解禁済み':'最大レベル'):d.desc(l);$('price-'+d.id).innerHTML=max?((d.mode||d.oneTime)?'OWNED':'MAX'):free(d)?'FREE<small>必要 '+fmt(cost(d))+' '+currencyLabel(d)+'</small>':fmt(cost(d))+'<small>'+currencyLabel(d)+'</small>';$('up-'+d.id).disabled=!canBuy(d);}
+ $('odPanel').hidden=!odUnlocked();if(permanentOD()){b.disabled=paused||clearTime>0||autoODEnabled();b.className='boostbutton active';b.innerHTML='PERMANENT OD<small>∞ / '+(autoODEnabled()?'AUTO':'CLICK TO STOP')+'</small>';$('boostfill').style.width='100%';$('boostdesc').textContent='充電 0秒 · 常時発動 ×'+odSpeed().toFixed(2)+' 速度'}else if(odUnlocked()&&odCharge()===0&&boostTime<=0){b.disabled=paused||clearTime>0;b.innerHTML='ACTIVATE ∞<small>充電 0秒</small>'}
+ $('ascPanel').hidden=!coreTabVisible()&&S.highest<ASCENSION_STAGE;$('shards').textContent=fmt(S.shards)+' SHARD';$('shardWallet').textContent=fmt(S.shards)+' SHARD';$('ascInfo').textContent=noResetEnabled()?'STAGE 45 で解禁 · CORE設備をリセット / CREDITS強化Lv.保持':'STAGE 45 で解禁 · COREと通常設備をリセットし上位技術を獲得';$('ascStats').innerHTML=`<div><small>恒久OD出力</small><b>×${fmtRate(shardOD())}</b></div><div><small>恒久OD持続時間</small><b>×${shardDurationMultiplier().toFixed(2)}</b></div><div><small>恒久OD充電速度</small><b>×${fmtRate(shardOD())}</b></div><div><small>累計獲得SHARD</small><b>${fmt(S.earnedShards)}</b></div>`;$('ascNext').textContent='PASSIVE CORE: 毎秒 '+passivePercent(S.ascLevels.passive||0)+'% · PRESTIGE獲得予定量に比例（差し引きなし） / OD恒久倍率は累計SHARDで自動成長。'+(ascensionGain()?' 次回ASCENSION後 ×'+fmtRate(shardOD(S.earnedShards+ascensionGain())):'');$('ascend').disabled=!ascensionGain();$('ascend').textContent=ascensionGain()?'ASCEND +'+fmt(ascensionGain())+' SHARD':'ASCEND — LOCKED · REACH STAGE 45';
+ selectShop(shopTab);
+ $('cores').textContent=fmt(S.cores)+' CORE';$('wallet').textContent=fmt(S.cores)+' CORE';$('prestigeInfo').textContent=noResetEnabled()?'STAGE 10 で解禁 · CREDITS強化Lv.保持':'STAGE 10 で解禁 · 通常設備をリセットしCOREを獲得';
+ $('coreStats').innerHTML=`<div><small>恒久報酬</small><b>×${coreReward().toFixed(2)}</b></div><div><small>恒久速度</small><b>×${coreSpeed().toFixed(2)}</b></div><div><small>再起動時資金</small><b>${fmt(coreStart())} C</b></div><div><small>累計獲得CORE</small><b>${fmt(S.earnedCores)}</b></div>`;
+ $('prestige').disabled=S.stage<10||!prestigeGain();$('prestige').textContent=S.stage<10?'REBOOT — LOCKED · REACH STAGE 10':'REBOOT  +'+fmt(prestigeGain())+' CORE';
+ $('linePreview').textContent=S.completed?'FINAL ORDER — 16,384 本の整列完了':S.stage===FINAL_STAGE?'最終ステージ · 16,384 本を整列するとゲームクリア':`現在 ${fmt(S.arr.length)} 本 → 次のSTAGE ${fmt(lineSize(S.stage+1))} 本 / 次回サイズ報酬 ×${fmtRate(sizeReward(lineSize(S.stage+1)))}`;$('stats').innerHTML=statisticsHTML();
+ $('finalCard').hidden=!S.completed;$('pause').disabled=S.completed;
+ if(S.completed){$('prestigeInfo').textContent='最終ステージクリア · 進行は終了しました。';$('ascInfo').textContent='最終ステージクリア · ASCENSIONは終了しました。';$('ascNext').textContent='達成時のSHARDと上位設備を保持しています。';$('finalPlayTime').textContent=formatPlayTime(S.playSeconds);$('finalFirstStage').textContent=firstResetTime(S.history.firstStage,S.history.missingFirstStage);$('finalSwaps').textContent=fmt(S.physicalSwaps);$('finalCredits').textContent=fmt(S.totalEarn);const h=S.history,prefix=h.partialPrestige?'≥':'';$('finalFirstPrestige').textContent=firstResetTime(h.firstPrestige,h.missingFirstPrestige);$('finalReboots').textContent=prefix+fmt(h.priorReboots+S.reboots);$('finalCores').textContent=prefix+fmt(h.priorCores+S.earnedCores);$('finalFirstAscension').textContent=firstResetTime(h.firstAscension,h.missingFirstAscension);$('finalAscensions').textContent=fmt(Math.max(0,S.ascensions-initialAscensions));$('finalShards').textContent=fmt(S.earnedShards);$('finalHistoryNote').hidden=!(h.partialPrestige||h.missingFirstPrestige||h.missingFirstAscension||h.missingFirstStage);$('finalDate').textContent=S.completedAt?'CLEAR · '+new Date(S.completedAt).toLocaleString('ja-JP'):'';$('boost').disabled=true;$('boost').className='boostbutton';$('boost').innerHTML='COMPLETE<small>FINAL ORDER</small>';$('canwrap').classList.remove('over');$('prestige').disabled=true;$('ascend').disabled=true;$('prestige').textContent='REBOOT — GAME CLEAR';$('ascend').textContent='ASCEND — GAME CLEAR';$('income').textContent='+0 C / 秒';}
+}
+
+function geom(){let x=18,railGap=20,base=H-37-railGap*rails(),step=(W-36)/S.arr.length,height=Math.max(30,base-80);return{x,base,step,height,railGap}}
+function resize(){const r=canvas.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);DPR=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0)}
+const thinColors=Array.from({length:256},(_,i)=>`hsl(${188+i*85/255},78%,55%)`);
+function bar(g,i,v,dx=0,dy=0,highlight=null,alpha=1){let h=v/S.arr.length*g.height,gap=Math.min(3,g.step*.18),x=g.x+i*g.step+gap/2+dx,base=g.base+dy,y=base-h,w=Math.max(.5,g.step-gap);let hue=188+v/S.arr.length*85;if(g.step<2.5&&alpha===1&&!dx&&!dy){ctx.fillStyle=highlight||thinColors[Math.min(255,Math.floor(v/S.arr.length*255))];ctx.fillRect(x,y,w,h);return}ctx.save();ctx.globalAlpha=alpha;let grad=ctx.createLinearGradient(0,y,0,base);grad.addColorStop(0,highlight||`hsl(${hue},85%,65%)`);grad.addColorStop(1,`hsl(${hue},68%,30%)`);ctx.fillStyle=grad;ctx.fillRect(x,y,w,h);if(w>=3){ctx.fillStyle=highlight||`hsl(${hue},90%,81%)`;ctx.fillRect(x,y,w,Math.min(2,h))}
+ // The pallet travels with the bar. The bar's height never affects contact with the machine.
+ ctx.fillStyle=highlight||'#7e99a9';ctx.fillRect(x- Math.min(.5,gap/4),base,w+Math.min(1,gap/2),5);if(w>8){ctx.fillStyle='#253c51';ctx.fillRect(x+2,base+2,w-4,2)}ctx.restore()}
+function draw(dt){ctx.clearRect(0,0,W,H);ctx.save();if(fx&&shake>.1){ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=Math.pow(.025,dt)}let g=geom();ctx.strokeStyle='#28415655';ctx.lineWidth=1;for(let y=72;y<g.base;y+=32){ctx.beginPath();ctx.moveTo(12,y+.5);ctx.lineTo(W-12,y+.5);ctx.stroke()}
+ // Parallel tracks and crossover markings, without fixed service territories.
+ ctx.fillStyle='#121f30';ctx.fillRect(g.x,g.base+7,W-2*g.x,27+g.railGap*rails());
+ for(let l=0;l<rails();l++){let y=g.base+34+l*g.railGap;ctx.fillStyle='#45627a';ctx.fillRect(g.x,y-8,W-2*g.x,1.5);ctx.fillRect(g.x,y+8,W-2*g.x,1.5);ctx.fillStyle='#1c344a';ctx.fillRect(g.x,y-5,W-2*g.x,10);if(l>0){ctx.strokeStyle='#4d759044';ctx.lineWidth=1;for(let i=0;i<S.arr.length;i+=Math.max(1,Math.ceil(42/g.step))){let x=g.x+(i+1)*g.step;ctx.beginPath();ctx.moveTo(x-5,y-g.railGap+8);ctx.lineTo(x+5,y-8);ctx.stroke()}}}
+ let active=new Map();for(const a of A)if(a.kind==='swap'&&!a.critical){active.set(a.pos,a);active.set(a.end??a.pos+1,a)}
+ let stride=Math.max(1,Math.ceil(S.arr.length/Math.max(1,W)));for(let i=0;i<S.arr.length;i+=stride){if(!active.has(i)){const sweep=fx&&clearTime>0&&clearSweep?.visual?Math.min(1,(clock-clearSweep.start)/Math.max(.001,clearSweep.duration-.035)):-1;const progress=i/Math.max(1,S.arr.length-1);bar(g,i,S.arr[i],0,0,sweep>=0&&progress<=sweep?(sweep-progress<.045?'#f5ffd4':'#93ec8f'):S.completed&&clearTime<=0?'#93ec8f':null)}}
+ if(fx&&clearTime>0&&clearSweep?.visual){const p=Math.max(0,Math.min(1,(clock-clearSweep.start)/Math.max(.001,clearSweep.duration-.035))),x=g.x+(W-2*g.x)*p;ctx.save();ctx.shadowColor='#c4ff65';ctx.shadowBlur=14;ctx.strokeStyle='#e8ffae';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,Math.max(60,g.base-g.height-5));ctx.lineTo(x,g.base+6);ctx.stroke();ctx.restore()}
+ // Rotating transfer plate: rear pallet crosses in the rear lane, front pallet in the front lane.
+ for(const a of A){if(a.kind!=='swap'||a.critical)continue;let i=a.pos,j=a.end??i+1,dist=j-i,c=colors[a.id%colors.length],t=Math.min(1,a.time/a.dur),e=t*t*(3-2*t),arc=Math.sin(Math.PI*t)*Math.min(13,5+g.step*.35);let x1=g.x+(i+.5+dist*e)*g.step,x2=g.x+(j+.5-dist*e)*g.step;ctx.strokeStyle=c;ctx.lineWidth=Math.max(.8,Math.min(3,g.step*.16));ctx.beginPath();ctx.moveTo(x1,g.base-arc+5);ctx.lineTo(x1,g.base+18);ctx.moveTo(x2,g.base+arc+5);ctx.lineTo(x2,g.base+18);ctx.stroke();bar(g,i,S.arr[i],g.step*dist*e,-arc,c,.86);bar(g,j,S.arr[j],-g.step*dist*e,arc,c,1)}
+ if(fx){for(const a of A){if(a.kind!=='swap'||!a.critical)continue;const [i,j]=bounds(a),t=Math.min(1,a.time/a.dur),x=g.x+i*g.step,w=(j-i+1)*g.step;ctx.fillStyle='rgba(190,119,255,.16)';ctx.fillRect(x,g.base-g.height,w,g.height+6);ctx.strokeStyle='#d6a7ff';ctx.lineWidth=1.5;ctx.strokeRect(x,g.base-g.height,w,g.height+6);ctx.fillStyle='#f5d5ff';ctx.fillRect(x+w*t,g.base-g.height,Math.min(3,w),g.height+6)}
+ for(const f of swapsFX){let p=f.t/f.d,x=g.x+f.i*g.step,w=(f.j-f.i+1)*g.step;ctx.save();ctx.globalAlpha=(1-p)*.65;ctx.fillStyle='#dca2ff';ctx.fillRect(x,g.base-g.height,w,g.height+6);ctx.globalAlpha=1-p;ctx.strokeStyle='#ffddff';ctx.lineWidth=2;ctx.strokeRect(x,g.base-g.height,w,g.height+6);ctx.restore()}}
+ for(const a of A){let t=Math.min(1,a.time/a.dur),p=a.kind==='move'?a.from+(a.to-a.from)*(t*t*(3-2*t)):a.pos,x=g.x+(p+1)*g.step,y=g.base+34+g.railGap*(a.kind==='shift'?a.fromLane+(a.toLane-a.fromLane)*(t*t*(3-2*t)):a.lane),c=colors[a.id%colors.length],sw=a.kind==='swap',w=Math.min(24,g.step*.90),hh=11;ctx.fillStyle='#08111e';ctx.fillRect(x-w*.5,y-hh*.5-1,w,hh+3);ctx.fillStyle=a.kind==='wait'?'#e6a35b':c;if(sw&&fx){ctx.shadowBlur=11;ctx.shadowColor=c}ctx.fillRect(x-w*.5,y-hh*.5,w,hh);ctx.shadowBlur=0;if(w>=6){ctx.fillStyle='#213c50';ctx.fillRect(x-w*.35,y-2,w*.7,4);ctx.fillStyle='#a7c3d2';ctx.fillRect(x-w*.45,y+6,w*.25,3);ctx.fillRect(x+w*.2,y+6,w*.25,3)}if(sw){ctx.strokeStyle=c;ctx.lineWidth=Math.min(2,Math.max(.7,g.step*.2));ctx.beginPath();ctx.moveTo(x,y-6);ctx.lineTo(x,g.base+17);ctx.stroke();let span=g.step*.78; if(a.critical){let far=g.x+(a.end+.5)*g.step;ctx.strokeStyle=c;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(x,g.base+17);ctx.lineTo(far,g.base+17);ctx.lineTo(far,g.base+5);ctx.moveTo(x,g.base+17);let near=g.x+((a.left??a.pos)+.5)*g.step;ctx.lineTo(near,g.base+17);ctx.lineTo(near,g.base+5);ctx.stroke();ctx.setLineDash([])}ctx.fillStyle=c;ctx.fillRect(x-span,g.base+15,span*2,4);ctx.fillRect(x-span,g.base+10,Math.max(1,g.step*.23),5);ctx.fillRect(x+span-Math.max(1,g.step*.23),g.base+10,Math.max(1,g.step*.23),5);if(g.step>=12){ctx.save();ctx.translate(x,g.base+17);ctx.rotate(Math.PI*t);ctx.strokeStyle='#fff';ctx.beginPath();ctx.moveTo(-4,0);ctx.lineTo(4,0);ctx.stroke();ctx.restore()}}
+ if(w>=13){ctx.font='bold 9px monospace';ctx.fillStyle='#101927';ctx.textAlign='center';ctx.fillText(String(a.id+1),x,y+3)}}
+ if(fx){for(const p of particles){ctx.globalAlpha=Math.max(0,Math.min(1,p.life/p.max));ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,2.5,2.5)}ctx.globalAlpha=1;for(const f of floaters){ctx.globalAlpha=Math.max(0,1-f.t/.85);ctx.font='bold 13px system-ui';ctx.fillStyle=f.c;ctx.textAlign='center';ctx.fillText(f.text,f.x,f.y-f.t*45)}ctx.globalAlpha=1}ctx.restore();}
+function advanceFX(dt){for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=180*dt;p.life-=dt}particles=particles.filter(p=>p.life>0);for(const f of floaters)f.t+=dt;floaters=floaters.filter(f=>f.t<.85);for(const f of swapsFX)f.t+=dt;swapsFX=swapsFX.filter(f=>f.t<f.d)}
+let lastDraw=-Infinity;
+function frame(now){syncPlayClock();let dt=Math.min(.1,Math.max(0,(now-lastT)/1000));lastT=now;if(!paused){tick(dt);advanceFX(dt)}if(now-lastDraw>=(S.arr.length>=2000?32:0)){draw(paused?0:Math.min(.1,(now-lastDraw)/1000));lastDraw=now}uiTime+=dt;saveTime+=dt;if(uiTime>=(S.arr.length>=2000?.25:.15)){updateUI();uiTime=0}if(saveTime>=5){save();saveTime=0}requestAnimationFrame(frame)}
+function setPause(){if(S.completed)return;syncPlayClock();paused=!paused;syncPlayClock();$('pause').textContent=paused?'▶ 再開':'Ⅱ 停止';updateUI()}
+function fxUI(){document.body.classList.toggle('reduce',!fx);$('motion').textContent=fx?'FX ON':'FX OFF';if(!fx){particles=[];floaters=[];swapsFX=[];shake=0}}
+$('boost').onclick=()=>activate();$('prestige').onclick=reboot;$('ascend').onclick=ascend;$('pause').onclick=setPause;$('sound').onclick=()=>{sound=!sound;volumeUI();if(sound){try{ensureAudio().resume().then(()=>{if(sound)tone(450,.1,'sine',.045,0,false)}).catch(()=>{})}catch(e){}}save()};$('volume').oninput=()=>{volume=Number($('volume').value);volumeUI();save()};$('motion').onclick=()=>{fx=!fx;fxUI();save()};$('help').onclick=()=>$('modal').classList.add('on');$('closeHelp').onclick=()=>$('modal').classList.remove('on');$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.remove('on')};$('reset').onclick=$('finalReset').onclick=()=>{if(confirm('すべての進行状況を削除しますか？')){try{localStorage.removeItem(SAVE)}catch(e){}S=fresh();paused=false;playClockLast=performance.now();playClockRunning=!document.hidden;$('pause').textContent='Ⅱ 停止';boostTime=boostTotal=0;clearSweep=null;lastClearTone=-10;autoTime=0;metrics=[];events=[];compactUntil=0;$('quickclear').classList.remove('on');newStage();selectShop("normal");save();updateUI();$('modal').classList.remove('on')}};document.addEventListener('keydown',e=>{if(e.repeat||['BUTTON','INPUT'].includes(e.target.tagName)||$('modal').classList.contains('on'))return;if(e.code==='Space'){e.preventDefault();activate()}if(e.key.toLowerCase()==='p')setPause();if(e.key.toLowerCase()==='h')$('modal').classList.add('on')});document.addEventListener('pointerdown',()=>{if(sound){try{ensureAudio().resume().catch(()=>{})}catch(e){}}});window.addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{syncPlayClock();if(document.hidden)save();else lastT=performance.now()});new ResizeObserver(resize).observe(canvas);
+if(S.arr){remaining=inv(S.arr);if(S.stage>FINAL_STAGE){S.stage=FINAL_STAGE;S.arr=Array.from({length:MAX_LINE},(_,i)=>i+1);syncArms();completeGame(false);save();log('旧版で最終ステージを通過済みのためゲームクリアに移行しました')}
+ else if(S.stage===FINAL_STAGE&&!remaining&&S.arr.length===MAX_LINE){syncArms();completeGame(false);save()}
+ else if(!remaining){S.stage++;S.highest=Math.max(S.highest,S.stage);newStage()}else{S.completed=false;S.completedAt=null;S.initial=Math.max(remaining,S.initial||remaining);syncArms();log('セーブデータをロードしました')}}else newStage();buildShop();if(legacyRefund>0){log('旧恒久強化の購入費 '+fmt(legacyRefund)+' CORE を返還');save()}fxUI();volumeUI();resize();updateUI();requestAnimationFrame(frame);
+</script></body></html>
